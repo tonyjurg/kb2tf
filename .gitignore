@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+.DS_Store
+
+# working projects (page images, crops, TF output) are data, not source
+projects/
+*.tmp
+
+# downloaded and processed working data
+work/

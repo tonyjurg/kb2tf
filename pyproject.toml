@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "page2fabric"
+version = "0.2.0"
+description = "Page images -> OCR -> per-word image crops -> human review -> Text-Fabric dataset (built for early modern Dutch print)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pillow>=10.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+tesseract = ["pytesseract>=0.3.10"]
+kraken = ["kraken>=5.2"]
+review = ["streamlit>=1.30"]
+tf = ["text-fabric>=12"]
+notebook = ["ipython"]
+dev = ["pytest>=7"]
+all = ["pytesseract>=0.3.10", "streamlit>=1.30", "text-fabric>=12", "ipython", "pytest>=7"]
+
+[project.scripts]
+page2fabric = "page2fabric.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
