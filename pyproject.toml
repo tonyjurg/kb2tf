@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "page2fabric"
+name = "kb2tf"
 version = "0.2.0"
 description = "Koninklijke Bibliotheek TEI XML to enriched Text-Fabric datasets for early modern Dutch"
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = []
 tf = ["text-fabric>=12"]
 
 [project.scripts]
-page2fabric = "page2fabric.cli:main"
+kb2tf = "kb2tf.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

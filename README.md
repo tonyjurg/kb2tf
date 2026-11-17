@@ -1,4 +1,9 @@
-# page2fabric
+# kb2tf
+
+The name combines **KB** for Koninklijke Bibliotheek, **2** for “to”, and **TF** for Text-Fabric:
+this package converts KB XML-TEI editions into Text-Fabric datasets. The name reflects the
+project’s focus on a reusable TEI-to-corpus workflow, rather than the earlier page-image/OCR
+workflow.
 
 Convert XML-TEI editions of Koninklijke Bibliotheek books in Dutch (1500–1700) into richly
 annotated [Text-Fabric](https://annotation.github.io/text-fabric/) datasets for corpus research
@@ -16,20 +21,24 @@ python -m venv .venv
 python -m pip install -e '.[tf]'
 ```
 
+This installs the `kb2tf` Python package and the `kb2tf` command-line tool. If upgrading from the
+older package name, reinstall from this checkout and rename the optional user settings file from
+`.page2fabric.json` to `.kb2tf.json`.
+
 The converter itself uses Python's standard library. The `tf` extra installs Text-Fabric for loading
 and validating a dataset; the generated `.tf` files can also be read by Context-Fabric.
 
 ## Convert one TEI edition
 
 ```bash
-page2fabric export-xml-tf path/to/book.xml --doc ned-kbn-all-00014312-001 --out tf/ned-kbn-all-00014312-001
+kb2tf export-xml-tf path/to/book.xml --doc ned-kbn-all-00014312-001 --out tf/ned-kbn-all-00014312-001
 ```
 
 Pass multiple files or a folder to batch-convert a KB collection. A separate Text-Fabric corpus is
 written for each book, named from the XML filename:
 
 ```bash
-page2fabric export-xml-tf path/to/tei-books/ --out tf/books
+kb2tf export-xml-tf path/to/tei-books/ --out tf/books
 ```
 
 For one input, the default output is `tf/xml`. Each `.tf` file includes a meaningful `@description`, document
@@ -40,7 +49,7 @@ Text-Fabric graph structure and text navigation. Word slots preserve the source 
 To inspect the intermediate TEI token and structure data separately:
 
 ```bash
-page2fabric structure-xml path/to/book.xml --doc ned-kbn-all-00014312-001 --out work/logical/book
+kb2tf structure-xml path/to/book.xml --doc ned-kbn-all-00014312-001 --out work/logical/book
 ```
 
 ## Historical Dutch POS and lemmas
@@ -54,7 +63,7 @@ available as `pos_type` and `pos_features`. Punctuation POS/source tags are stor
 
 Install the runner and historical model using [INT's tagger instructions](https://github.com/instituutnederlandsetaal/int-huggingface-tagger)
 and [the GaLAHaD model repository](https://github.com/instituutnederlandsetaal/galahad-huggingface-models).
-Then configure the runner command and its working directory in `~/.page2fabric.json`:
+Then configure the runner command and its working directory in `~/.kb2tf.json`:
 
 ```json
 {
@@ -66,12 +75,12 @@ Then configure the runner command and its working directory in `~/.page2fabric.j
 Or pass it directly to the exporter:
 
 ```bash
-page2fabric export-xml-tf book.xml --tagger-command 'python /path/to/int-huggingface-tagger/example-usage-TEI.py /path/to/ALL.tdn.config {input} {output}' --tagger-cwd /path/to/int-huggingface-tagger --out tf/book
+kb2tf export-xml-tf book.xml --tagger-command 'python /path/to/int-huggingface-tagger/example-usage-TEI.py /path/to/ALL.tdn.config {input} {output}' --tagger-cwd /path/to/int-huggingface-tagger --out tf/book
 ```
 
 ### Requirements and installation
 
-GaLAHaD is a separate upstream project; it is not installed by `pip install page2fabric` and is
+GaLAHaD is a separate upstream project; it is not installed by `pip install kb2tf` and is
 not bundled in this repository. Its runner is prerelease software. The upstream instructions
 specify Python 3.10 or later, Git, Git LFS, and a separate virtual environment. Follow the
 [INT tagger README](https://github.com/instituutnederlandsetaal/int-huggingface-tagger) for the
@@ -84,7 +93,7 @@ Linux/macOS, use the activation and clone syntax in the upstream instructions.
    actual downloaded LFS files, not small LFS pointer text files.
 3. Create and activate a Python 3.10+ virtual environment for the runner, then install the runner
    and its pinned requirements as described upstream. Keep this environment separate from the
-   `page2fabric` environment.
+   `kb2tf` environment.
 4. Link or copy the model repository's `models` directory into the runner directory, as required
    by the upstream runner. Check that the paths named in
    `config/galahad/tagger-lemmatizer/ALL.tdn.config` exist relative to the runner. This config
@@ -127,7 +136,7 @@ This validates the runner and model paths independently from the converter.
 The converter invokes the tokenized-TEI runner as a subprocess. It needs the tagger virtual
 environment's Python executable, the tagger working directory, and an `ALL.tdn.config` whose
 relative asset paths resolve from that working directory. Configure it in
-`%USERPROFILE%\\.page2fabric.json` (JSON backslashes must be doubled):
+`%USERPROFILE%\.kb2tf.json` (escape backslashes inside JSON string values):
 
 ```json
 {
@@ -143,7 +152,7 @@ annotations to corrected diplomatic tokens by these IDs. POS and lemma are then 
 `pos.tf`, `lemma.tf`, and related feature files when the model returns values.
 
 ```powershell
-page2fabric export-xml-tf .\notebooks\coor001disp02_01.xml --doc coor001disp02_01 --out .\tf\xml
+kb2tf export-xml-tf .\notebooks\coor001disp02_01.xml --doc coor001disp02_01 --out .\tf\xml
 Get-ChildItem .\tf\xml\pos.tf, .\tf\xml\lemma.tf
 ```
 
@@ -181,7 +190,7 @@ The service listens only on the local machine at port 8765. It accepts tokenized
 /tag` with content type `application/tei+xml`, invokes GaLAHaD's TEI runner, and returns annotated
 TEI. The XML endpoint is intended for local use; it has no authentication. The converter uses the
 endpoint internally, so you normally do not need to construct a TEI request yourself. To use it,
-add this setting to `%USERPROFILE%\\.page2fabric.json`:
+add this setting to `%USERPROFILE%\.kb2tf.json`:
 
 ```json
 {
@@ -192,7 +201,7 @@ add this setting to `%USERPROFILE%\\.page2fabric.json`:
 Then run the normal export command. Or pass `--tagger-url http://localhost:8765` explicitly:
 
 ```powershell
-page2fabric export-xml-tf .\notebooks\coor001disp02_01.xml --doc coor001disp02_01 --tagger-url http://localhost:8765 --out .\tf\xml
+kb2tf export-xml-tf .\notebooks\coor001disp02_01.xml --doc coor001disp02_01 --tagger-url http://localhost:8765 --out .\tf\xml
 ```
 
 The request/response can also be inspected directly with curl:

@@ -1,8 +1,8 @@
-# Use after building page2fabric-galahad:local on the NAS Docker host.
+# Use after building kb2tf-galahad:local on the NAS Docker host.
 # Restrict port 8765 to trusted LAN clients with the NAS firewall.
 services:
   galahad:
-    image: page2fabric-galahad:local
+    image: kb2tf-galahad:local
     ports:
       - "8765:8765"
     restart: unless-stopped

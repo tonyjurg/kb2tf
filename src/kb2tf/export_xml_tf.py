@@ -93,8 +93,8 @@ _REPOSITORY = "https://github.com/tonyjurg/kb2tf"
 
 
 def _common_metadata(dataset_name: str, source_file: str) -> str:
-    return (f"@name={dataset_name}\n@version=0.1\n@writtenBy=page2fabric {__version__}\n"
-            f"@converter=page2fabric\n@converterVersion={__version__}\n"
+    return (f"@name={dataset_name}\n@version=0.1\n@writtenBy=kb2tf {__version__}\n"
+            f"@converter=kb2tf\n@converterVersion={__version__}\n"
             f"@repository={_REPOSITORY}\n@sourceFormat=TEI XML\n@sourceFile={source_file}\n")
 
 

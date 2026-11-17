@@ -23,7 +23,7 @@ network interfaces; use the NAS firewall to restrict access to trusted clients.
   for the upstream dependency versions; the image build must be checked on the target architecture.
 - The INT runner is marked prerelease upstream. Review its current repository instructions and
   terms before use. GaLAHaD model files and the runner are fetched from their own repositories;
-  neither is vendored in `page2fabric`.
+  neither is vendored in `kb2tf`.
 
 The Dockerfile defaults to the upstream `master` branches. To build from pinned refs, use Docker
 build arguments `TAGGER_REF` and `MODEL_REF` so a reproducible build can be associated with the
@@ -50,7 +50,7 @@ commit or tag you selected.
    docker compose -f docker/galahad/compose.yaml build --pull
    ```
 
-   The image is tagged locally as `page2fabric-galahad:local`. To pin upstream revisions, pass
+   The image is tagged locally as `kb2tf-galahad:local`. To pin upstream revisions, pass
    `--build-arg TAGGER_REF=<tag-or-commit> --build-arg MODEL_REF=<tag-or-commit>` after `build`.
 
 4. Start the service and check its HTTP health endpoint:
@@ -65,7 +65,7 @@ commit or tag you selected.
    full tagging request has already loaded and exercised the model. For a model check, send a
    small tokenized TEI file to `POST /tag` or run a short export.
 
-5. Configure `page2fabric` in `%USERPROFILE%\.page2fabric.json`:
+5. Configure `kb2tf` in `%USERPROFILE%\.kb2tf.json`:
 
    ```json
    {
@@ -77,7 +77,7 @@ commit or tag you selected.
    them:
 
    ```powershell
-   page2fabric export-xml-tf .\notebooks\coor001disp02_01.xml --doc coor001disp02_01 --out .\tf\xml
+   kb2tf export-xml-tf .\notebooks\coor001disp02_01.xml --doc coor001disp02_01 --out .\tf\xml
    Get-ChildItem .\tf\xml\pos.tf, .\tf\xml\lemma.tf
    ```
 
@@ -118,8 +118,8 @@ You can clone the repository on the NAS, or copy this directory there from your 
 computer. For a clone, replace the example path and repository URL:
 
 ```sh
-mkdir -p /volume1/docker/page2fabric
-cd /volume1/docker/page2fabric
+mkdir -p /volume1/docker/kb2tf
+cd /volume1/docker/kb2tf
 git clone https://github.com/tonyjurg/kb2tf.git source
 cd source
 ```
@@ -135,7 +135,7 @@ repository root:
 
 ```sh
 docker build \
-  --tag page2fabric-galahad:local \
+  --tag kb2tf-galahad:local \
   --file docker/galahad/Dockerfile \
   docker/galahad
 ```
@@ -145,7 +145,7 @@ open until the build completes and inspect the output for Git LFS or Python depe
 Confirm the image exists:
 
 ```sh
-docker image inspect page2fabric-galahad:local
+docker image inspect kb2tf-galahad:local
 ```
 
 If Portainer controls a remote endpoint via an Agent, build the image on that endpoint's Docker
@@ -163,7 +163,7 @@ you control and updating the stack to use that registry image.
    ```yaml
    services:
      galahad:
-       image: page2fabric-galahad:local
+       image: kb2tf-galahad:local
        ports:
          - "8765:8765"
        restart: unless-stopped
@@ -177,7 +177,7 @@ you control and updating the stack to use that registry image.
 If you cannot use SSH to build, Portainer can also build the image from its **Images** page:
 
 1. Select **Images** → **Build a new image** and set the image name to
-   `page2fabric-galahad:local`.
+   `kb2tf-galahad:local`.
 2. Choose **Web editor**, then paste the contents of `docker/galahad/Dockerfile` into the
    Dockerfile editor.
 3. Use **Select files** to upload `docker/galahad/service.py`. The Dockerfile's `COPY service.py`
@@ -194,7 +194,7 @@ another computer can reach it. Because this service has no authentication, creat
 rule that allows TCP 8765 only from trusted LAN addresses. Do not forward port 8765 from the
 public internet.
 
-To update GaLAHaD, rebuild `page2fabric-galahad:local` on the NAS after fetching the intended repo
+To update GaLAHaD, rebuild `kb2tf-galahad:local` on the NAS after fetching the intended repo
 refs, then open the Portainer stack and redeploy/recreate the service so it uses the new image.
 Keep a note of the upstream refs used for each build.
 
@@ -230,7 +230,7 @@ converter maps these attributes back to its diplomatic tokens by their XML IDs.
 
 - **Build cannot clone/download files:** confirm outbound network access, GitHub access, and Git
   LFS availability from the machine doing the build. The image is built locally from upstream;
-  no GaLAHaD model is fetched by `page2fabric` itself.
+  no GaLAHaD model is fetched by `kb2tf` itself.
 - **Port 8765 is already in use:** stop the existing listener or change the host-side port in the
   Compose file. If you change it, also change `historical_dutch_tagger_url` to that port.
 - **Health works but `/tag` fails:** inspect container logs. The model config, LFS assets, or

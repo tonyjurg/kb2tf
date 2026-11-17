@@ -19,7 +19,7 @@ _TRAILING_PUNCT = re.compile(r"([,;:!?\.]+)$")
 def _tagger_settings(command=None, cwd=None, url=None):
     settings = {}
     try:
-        settings = json.loads(Path.home().joinpath(".page2fabric.json").read_text(encoding="utf-8"))
+        settings = json.loads(Path.home().joinpath(".kb2tf.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         pass
     configured = command or settings.get("historical_dutch_tagger")
@@ -52,7 +52,7 @@ def _input_tei(sentences):
 
 def _run_tagger(command, cwd, sentences, url=None):
     """Run GaLAHaD's tokenized-TEI entry point; return source token id -> annotation."""
-    with tempfile.TemporaryDirectory(prefix="page2fabric-pos-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="kb2tf-pos-") as tmp:
         source, target = Path(tmp) / "input.tei.xml", Path(tmp) / "output.tei.xml"
         source.write_bytes(_input_tei(sentences))
         if url:

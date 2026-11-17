@@ -52,7 +52,7 @@ def cmd_export_xml_tf(args):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(prog="page2fabric", description=__doc__)
+    parser = argparse.ArgumentParser(prog="kb2tf", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
     structure = sub.add_parser("structure-xml", help="write TEI token, logical, and syntactic intermediates")
@@ -66,8 +66,8 @@ def build_parser():
     export.add_argument("--out", help="output folder (default: tf/xml; batch mode writes one dataset per book under tf/books)")
     export.add_argument("--doc", help="document id (defaults to the XML filename stem)")
     export.add_argument("--tagger-command", help="GaLAHaD tokenized-TEI runner command; use {input} and {output} placeholders")
-    export.add_argument("--tagger-cwd", help="working directory for the tagger (optional; may be configured in ~/.page2fabric.json)")
-    export.add_argument("--tagger-url", help="GaLAHaD HTTP service base URL, e.g. http://localhost:8765 (also configurable in ~/.page2fabric.json)")
+    export.add_argument("--tagger-cwd", help="working directory for the tagger (optional; may be configured in ~/.kb2tf.json)")
+    export.add_argument("--tagger-url", help="GaLAHaD HTTP service base URL, e.g. http://localhost:8765 (also configurable in ~/.kb2tf.json)")
     export.set_defaults(func=cmd_export_xml_tf)
     return parser
 

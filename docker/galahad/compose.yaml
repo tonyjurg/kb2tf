@@ -1,6 +1,6 @@
 services:
   galahad:
-    image: page2fabric-galahad:local
+    image: kb2tf-galahad:local
     build:
       context: .
       dockerfile: Dockerfile

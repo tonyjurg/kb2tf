@@ -1,2 +1,0 @@
-[console_scripts]
-page2fabric = page2fabric.cli:main
