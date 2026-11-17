@@ -73,6 +73,8 @@ class Word:
     img: str = ""  # crop path relative to the project root
     norm_override: str = ""  # hand-set normalised form (wins over the rule-based one)
     bbox_approx: int = 0  # 1 = box was computed by splitting/merging, not measured
+    pos: str = ""  # TDN part-of-speech tag from historical Dutch analyzer
+    lemma: str = ""  # lemma from historical Dutch analyzer
 
 
 @dataclass

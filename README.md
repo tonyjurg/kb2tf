@@ -111,6 +111,64 @@ page2fabric export-tf projects/a projects/b --out corpus/tf --rel-to projects   
 page2fabric export-gt projects/demo              # line image + .gt.txt pairs of reviewed lines
 ```
 
+### Historical Dutch POS and lemma tagging
+
+The optional `analyze-pos` command stores word-level `pos` and `lemma` annotations in
+the page records based on each word's current corrected diplomatic `text`; it never analyzes the
+immutable OCR snapshot or normalized `norm`. Rerun it after editing transcriptions. The next
+`export-tf` writes them as Text-Fabric word features. It is intended
+for Dutch texts from 1500–1700 and uses the INT GaLAHaD historical-Dutch tagger (TDN POS tags,
+GiGaNT-style lemmas). Model output is automatic and should be reviewed.
+
+Install the runner and model following [INT's tagger instructions](https://github.com/instituutnederlandsetaal/int-huggingface-tagger)
+and [the GaLAHaD model repository](https://github.com/instituutnederlandsetaal/galahad-huggingface-models).
+The tagger accepts one token per line and returns TSV (`token`, `pos`, `lemma`). Configure an
+adapter command with `{input}` and `{output}` placeholders in
+`~/.page2fabric.json`, or pass it directly:
+
+```json
+{"historical_dutch_tagger": "python my_galahad_adapter.py {input} {output}"}
+```
+
+```bash
+page2fabric analyze-pos projects/demo
+page2fabric export-tf projects/demo --force
+```
+
+The adapter is explicit because GaLAHaD's models require a separate runner, model download, and
+tokenized input; page2fabric does not silently download model weights. The INT historical Dutch
+models and TDN tagset are described in the [GaLAHaD documentation](https://ivdnt.org/english/documenting-the-dutch-language/historical-dutch/).
+
+For a book that also has a TEI XML transcription, keep the image/OCR project and TEI work files
+separate, then combine their linked word slots at Text-Fabric export:
+
+```bash
+page2fabric structure-xml notebooks/coor001disp02_01.xml --doc ned-kbn-all-00014312-001
+page2fabric align-xml work/items/ned-kbn-all-00014312-001 work/logical/ned-kbn-all-00014312-001/ned-kbn-all-00014312-001.tokens.json --out work/alignment/ned-kbn-all-00014312-001.json
+page2fabric export-tf work/items/ned-kbn-all-00014312-001 --out tf/kb --rel-to work/items \
+  --logical-dir work/logical/ned-kbn-all-00014312-001 --alignment work/alignment/ned-kbn-all-00014312-001.json --force
+```
+
+The physical page/line/word hierarchy, TEI logical hierarchy and sentence/subsentence layer remain
+separate views over shared word slots. The `wid` and `img` word features retain the link to the
+physical word record and crop. The alignment file records which TEI tokens could be linked to which
+physical word ids for running text; the report separates this stream from excluded cover text,
+headings, and notes. Inspect its coverage before exporting logical nodes. For an existing physical TF
+export, `align-tf` can build the same alignment from `text.tf` and `img.tf`; `merge-tf` adds the
+logical and syntactic layers without rerunning image processing. The merger stops below 50% alignment
+coverage unless `--allow-low-coverage` is explicitly supplied.
+
+To create a standalone Text-Fabric dataset from the TEI alone, without scan or OCR data:
+
+```bash
+page2fabric export-xml-tf notebooks/coor001disp02_01.xml --doc ned-kbn-all-00014312-001 --out tf/xml
+```
+
+This export uses running paragraph text as word slots. Headings stay on heading nodes, and margin
+or footnote citations become reference features on the nearest running-text word. The TEI title
+block is stored as document metadata. Each TF file records the repository URL, converter name and
+version, source format, and source filename.
+
 Try it without a scan: `python examples/make_sample_page.py sample.png --skew 1.5`.
 For blackletter add Tesseract's `frk` and `lat` data and use `--tesseract-lang nld+frk`; for Kraken use a
 recognition model trained on early modern print (see the Kraken model repository and HTR-United) and plan on

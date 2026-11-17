@@ -35,6 +35,9 @@ FEATURE_DESCRIPTIONS = {
     "height": "page image height in pixels",
     "regiontype": "region type: body, head, margin, foliation, catchword or signature",
     "lineno": "sequence number of the line on its page",
+    "wid": "stable word id from the physical page record; used to link logical and syntactic layers back to the image crop",
+    "pos": "TDN part-of-speech tag predicted by the historical Dutch tagger",
+    "lemma": "lemma predicted by the historical Dutch tagger",
     "text": "diplomatic transcription of the word, exactly as printed (long s, ligatures, abbreviation marks kept)",
     "after": "what follows the word in running text (a space, nothing after a line-end hyphen)",
     "norm": "normalised form: long s, ligatures and abbreviation marks resolved (see normalize.py); hand overrides win",
@@ -168,6 +171,9 @@ def build_plan(projects: Sequence[Project], include: Sequence[str] = DEFAULT_INC
 def _word_features(rec: _Rec) -> dict:
     w, line = rec.word, rec.line
     return {
+        "wid": w.id,
+        "pos": w.pos or None,
+        "lemma": w.lemma or None,
         "text": w.text,
         "after": "" if rec.hyph == "start" else " ",
         "norm": rec.norm,
@@ -249,7 +255,8 @@ def build_walk(projects: Union[Project, Sequence[Project]], include: Sequence[st
             "sectionTypes": "document,page,line",
             "sectionFeatures": "doc,pageno,lineno",
         },
-        generic={"name": title, "version": "0.1", "writtenBy": f"page2fabric {__version__}"},
+        generic={"name": title, "version": "0.1", "writtenBy": f"page2fabric {__version__}",
+                 "description": "Word-level diplomatic transcription and page structure for early modern Dutch print"},
         intFeatures=set(INT_FEATURES) & recorder.used,
         featureMeta={k: {"description": v} for k, v in FEATURE_DESCRIPTIONS.items() if k in recorder.used},
         stats=stats,
@@ -258,7 +265,7 @@ def build_walk(projects: Union[Project, Sequence[Project]], include: Sequence[st
 
 def export_tf(projects: Union[Project, Sequence[Project]], out_dir, include: Sequence[str] = DEFAULT_INCLUDE,
               rules: NormRules = NormRules(), strict: bool = False, force: bool = False,
-              rel_to=None, name: Optional[str] = None):
+              rel_to=None, name: Optional[str] = None, logical_dir=None, alignment_file=None):
     """Write the Text-Fabric dataset to ``out_dir``. Returns (ok, stats).
 
     ``rel_to``: make the ``img`` / ``image`` paths relative to this folder (for a dataset made
@@ -269,6 +276,22 @@ def export_tf(projects: Union[Project, Sequence[Project]], out_dir, include: Seq
         from tf.fabric import Fabric
     except ImportError as exc:
         raise RuntimeError("text-fabric is missing: pip install 'page2fabric[tf]'") from exc
+    if (logical_dir is None) != (alignment_file is None):
+        raise ValueError("logical_dir and alignment_file must be supplied together")
+    projects = [projects] if isinstance(projects, Project) else list(projects)
+    if logical_dir is not None and len(projects) != 1:
+        raise ValueError("TEI logical layers currently require one matching project per export")
+    if alignment_file is not None:
+        import json
+
+        alignment = json.loads(Path(alignment_file).read_text(encoding="utf-8"))
+        if alignment.get("doc") != projects[0].doc:
+            raise ValueError(f"alignment is for {alignment.get('doc')}, not {projects[0].doc}")
+        coverage = alignment.get("stats", {}).get("coverage", 0.0)
+        if coverage < 0.5:
+            raise ValueError(f"TEI alignment coverage is only {coverage:.1%}; need at least 50% "
+                             "before exporting, to avoid incomplete or misleading spans. "
+                             "The existing TF output was not changed.")
     walk = build_walk(projects, include, rules, rel_to, name)
     if walk.stats["documents"] == 0:
         raise RuntimeError("nothing to export: no page has any text in the included regions "
@@ -280,4 +303,9 @@ def export_tf(projects: Union[Project, Sequence[Project]], out_dir, include: Seq
         walk.director, walk.slotType, otext=walk.otext, generic=walk.generic,
         intFeatures=walk.intFeatures, featureMeta=walk.featureMeta, warn=strict, force=force,
     )
+    if ok and logical_dir is not None:
+        from .tf_layers import merge_tf_layers
+
+        walk.stats["layers"] = merge_tf_layers(out_dir, projects[0], logical_dir,
+                                                alignment_file, include=include)
     return bool(ok), walk.stats

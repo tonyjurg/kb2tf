@@ -1,4 +1,4 @@
-"""Command line interface: ocr, review, status, check, export-tf, export-gt, kb."""
+"""Command line interface: ocr, review, status, check, structure-xml, align-xml, align-tf, export-tf, export-xml-tf, merge-tf, export-gt, kb."""
 
 from __future__ import annotations
 
@@ -84,6 +84,14 @@ def cmd_status(args) -> int:
     return 0
 
 
+def cmd_analyze_pos(args) -> int:
+    from .pos import analyze_project
+
+    stats = analyze_project(args.project, args.command)
+    print(f"{stats['words']} words annotated across {stats['pages']} pages")
+    return 0
+
+
 def cmd_check(args) -> int:
     from .validate import check_catchwords
 
@@ -107,13 +115,78 @@ def cmd_export_tf(args) -> int:
         return 2
     rules = NormRules(nasal=args.nasal, ampersand=args.ampersand, uv=args.uv)
     ok, stats = export_tf(projects, out, include=tuple(args.include.split(",")), rules=rules,
-                          strict=args.strict, force=args.force, rel_to=args.rel_to)
+                          strict=args.strict, force=args.force, rel_to=args.rel_to,
+                          logical_dir=args.logical_dir, alignment_file=args.alignment)
     print(f"{stats['documents']} documents, {stats['pages']} pages, {stats['lines']} lines, "
           f"{stats['words']} words, {stats['hyphenated']} split words joined -> {out}")
+    if stats.get("layers"):
+        print(f"  logical/syntactic nodes: {stats['layers']['nodes']} "
+              f"(TEI token alignment {stats['layers']['alignment_coverage']:.1%})")
     if not ok:
         print("Text-Fabric reported problems; see its messages above (--force writes anyway).",
               file=sys.stderr)
     return 0 if ok else 1
+
+
+def cmd_align_xml(args) -> int:
+    from .alignment import align_logical_to_project
+
+    stats = align_logical_to_project(Project.load(args.project), args.tokens, args.out,
+                                     include=tuple(args.include.split(",")))
+    n_align = stats.get("alignment_tokens", stats["tei_tokens"])
+    print(f"{stats['matched_tei_tokens']}/{n_align} running-text TEI tokens aligned "
+          f"({stats['coverage']:.1%}) -> {args.out}")
+    print(f"  exact {stats['matched_exact']}, long-s OCR {stats['matched_ocr_long_s']}, "
+          f"fuzzy {stats['matched_fuzzy']}; physical words linked "
+          f"{stats['physical_words_linked']}")
+    return 0
+
+
+def cmd_align_tf(args) -> int:
+    from .alignment import align_logical_to_tf
+
+    stats = align_logical_to_tf(args.tf, args.tokens, args.out)
+    n_align = stats.get("alignment_tokens", stats["tei_tokens"])
+    print(f"{stats['matched_tei_tokens']}/{n_align} running-text TEI tokens aligned "
+          f"({stats['coverage']:.1%}) -> {args.out}")
+    print(f"  exact {stats['matched_exact']}, long-s OCR {stats['matched_ocr_long_s']}, "
+          f"fuzzy {stats['matched_fuzzy']}; physical words linked "
+          f"{stats['physical_words_linked']}")
+    return 0
+
+
+def cmd_merge_tf(args) -> int:
+    from .tf_layers import merge_tf_layers
+
+    stats = merge_tf_layers(args.tf, None, args.logical_dir, args.alignment,
+                            allow_low_coverage=args.allow_low_coverage)
+    print(f"Added logical/syntactic node layers: {stats['nodes']} "
+          f"(TEI token alignment {stats['alignment_coverage']:.1%})")
+    return 0
+
+
+def cmd_structure_xml(args) -> int:
+    from .logical import write_logical_data
+
+    doc = args.doc or safe_id(Path(args.xml).stem)
+    out = Path(args.out) if args.out else Path("work") / "logical" / doc
+    stats = write_logical_data(args.xml, out, doc_id=doc)
+    print(f"{stats['tokens']} TEI tokens ({stats['running_text_tokens']} running text), "
+          f"{stats['logical_nodes']} logical nodes, "
+          f"{stats['syntactic_nodes']} syntactic spans -> {out}")
+    return 0
+
+
+def cmd_export_xml_tf(args) -> int:
+    from .export_xml_tf import export_xml_tf
+
+    out = Path(args.out) if args.out else Path("tf") / "xml"
+    stats = export_xml_tf(args.xml, out, doc_id=args.doc or "")
+    print(f"{stats['words']} running-text word slots, {stats['tei_pages']} TEI page spans, "
+          f"{stats['logical_nodes']} logical nodes, {stats['syntactic_nodes']} syntactic nodes "
+          f"-> {out}")
+    print(f"  {stats['margin_and_foot_notes_as_features']} margin/foot notes stored as word features")
+    return 0
 
 
 def cmd_export_gt(args) -> int:
@@ -242,6 +315,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("project")
     s.set_defaults(func=cmd_status)
 
+    pos = sub.add_parser("analyze-pos", help="annotate historical Dutch words with TDN POS and lemma")
+    pos.add_argument("project", help="page2fabric project directory")
+    pos.add_argument("--command", help="tagger adapter command; use {input} and {output} placeholders")
+    pos.set_defaults(func=cmd_analyze_pos)
+
     c = sub.add_parser("check", help="check catchwords against the next page")
     c.add_argument("project")
     c.set_defaults(func=cmd_check)
@@ -258,7 +336,43 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--strict", action="store_true",
                    help="treat Text-Fabric warnings as errors (exit code 1; the data is still written)")
     t.add_argument("--force", action="store_true", help="write even if Text-Fabric reports errors")
+    t.add_argument("--logical-dir", help="directory from structure-xml containing logical/syntactic intermediates")
+    t.add_argument("--alignment", help="word-id alignment file from align-xml")
     t.set_defaults(func=cmd_export_tf)
+
+    sx = sub.add_parser("structure-xml", help="write independent logical and syntactic data from TEI XML")
+    sx.add_argument("xml", help="TEI XML transcription")
+    sx.add_argument("--out", help="intermediate output directory (default: work/logical/<doc>)")
+    sx.add_argument("--doc", help="document id (default: XML filename stem)")
+    sx.set_defaults(func=cmd_structure_xml)
+
+    ex = sub.add_parser("export-xml-tf", help="write an XML-only Text-Fabric dataset without scan alignment")
+    ex.add_argument("xml", help="TEI XML transcription")
+    ex.add_argument("--out", help="Text-Fabric output folder (default: tf/xml)")
+    ex.add_argument("--doc", help="document id (default: XML filename stem)")
+    ex.set_defaults(func=cmd_export_xml_tf)
+
+    al = sub.add_parser("align-xml", help="align TEI tokens to physical word ids")
+    al.add_argument("project", help="physical OCR project directory")
+    al.add_argument("tokens", help="token JSON from structure-xml")
+    al.add_argument("--out", required=True, help="alignment JSON output file")
+    al.add_argument("--include", default="body,head,margin",
+                    help="physical regions available as word slots (default: body,head,margin)")
+    al.set_defaults(func=cmd_align_xml)
+
+    at = sub.add_parser("align-tf", help="align TEI tokens to words in an existing physical TF export")
+    at.add_argument("tf", help="physical Text-Fabric dataset folder")
+    at.add_argument("tokens", help="token JSON from structure-xml")
+    at.add_argument("--out", required=True, help="alignment JSON output file")
+    at.set_defaults(func=cmd_align_tf)
+
+    mt = sub.add_parser("merge-tf", help="merge logical/syntactic intermediates into an existing physical TF export")
+    mt.add_argument("tf", help="physical Text-Fabric dataset folder")
+    mt.add_argument("logical_dir", help="directory from structure-xml")
+    mt.add_argument("--alignment", required=True, help="word-id alignment JSON")
+    mt.add_argument("--allow-low-coverage", action="store_true",
+                    help="merge even if fewer than half of TEI tokens are linked")
+    mt.set_defaults(func=cmd_merge_tf)
 
     g = sub.add_parser("export-gt", help="line images + .gt.txt pairs for training")
     g.add_argument("project")
