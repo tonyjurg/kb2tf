@@ -1,3 +1,3 @@
-"""page2fabric: page images -> OCR -> word crops -> review -> Text-Fabric."""
+"""Convert Koninklijke Bibliotheek TEI XML editions to richly annotated Text-Fabric corpora."""
 
 __version__ = "0.2.0"

@@ -10,134 +10,134 @@
 @description=citation content from a TEI margin note
 @valueType=str
 
-1271	De peccatorum meritis contra Pelagian. lib.2. cap.6.
-1596	De temp. f[o]rm. lix.Ve.j.
-1638	De natura & gratia contra Pelagia-nos, c.69.
-1689	Mat.11. 1.Ioan.5. Dermo.de.temp.lxj. of iij.
-1872	Inst.iij.94
-1915	De Baptismo Christi.
-2000	De Institutione Mona-chali regula Cap.2.
-7048	Siet hier op de conditien by den Churfurst voor gestelt, ende gehouden int Protocol van Franckendael Voorreden † vij.verso c. Der Churfursten Raden ja sijn C. V. G. eygen woorden worden in dat Protocol oock gestelt.
-7222	Churfurst tot Franckendael derfroyeert die Gesanten der Dooperen tot den Colloquium Voorreden † vij.verso a.
-9395	j.
-9477	ij
-9734	iij.
-9876	iiij.
-10035	v.
-10139	vj.
-10189	vij.
-10278	viij.
-10401	ix.
-10481	x.
-10600	xj.
-10697	xij.
-10816	xiij.
-10920	xiiij.
-11152	xv.
-11443	xvj.
-11670	xvij.
-12144	xviij.
-12488	xix.
-12857	xx.
-13187	xxj.
-13351	xxij.
-13549	xxiij.
-13672	xxiiij.
-13913	xxv.
-14227	xxvj.
-14487	xxvij.
-14877	xxviij.
-14947	xxix.
-15378	xxx.
-16268	xxxj.
-16516	xxxij.
-16652	xxxiij.
-16710	xxxiiij.
-16751	xxxv.
-16843	xxxvj.
-16909	xxxvij.
-17097	xxxviij.
-17468	xxxix.
-18454	Luc.1. vers. 6.
-18548	Hebre.7. vers.27. Levit.16. vers.29.
-18580	Johan.17.vers.6.
-19449	Actor.5. vers.41.
-19473	Actor.5. vers. 29.
-19768	Psalm.36.v.27. Eph.5.v.33.
-19834	3.Reg.18.v.21. Iosu.24.v.24. Matt.6.v.24. Mat.22.v.37.
-19970	xlij.
-20581	xliij.
-20705	1.Joh.13.9.
-21836	xlv.
-22545	xlvj
-23758	xlvij.
-24220	xlviij.
-24847	xlix.
-27734	Gen.16.1.
-51385	Acto.4.19.
-53197	3.Reg.12.30.
-53235	Ro.14.33.
-53320	Mat.23.17.
-53492	Luc.21.15.
-53664	Act.4.19.
-55263	Catechis. Antw.
-55586	Psal.103.8.9.10.
-55592	Mich.7.18.19.
-55637	Levit.10.
-55645	1.
-55651	Respon. ad calum. Nebulonis fol. 105 Instit. iij. boec, 23. cap. f.7. f.9. f.3.6. Item 2. Boeck x, cap. f.8.
-55713	Lev.10,1.2.
-55720	Iac.2.13.
-55724	Mat.7,1,2.
-55895	Mat.26.24.
-55915	Mat.7.11.
-55922	Luc.11.11.12.13.
-56193	Num.23.19.
-56226	Art. 17.
-56263	Art. 20.
-56302	Art. 21.
-56324	Art. 34.
-56351	Ant. opte Vragen.
-56458	Vrag. 10.
-56676	Catech. Ant. 60.
-56697	Ant. 84.
-56754	Inst.9.1.48.
-56785	Inst.9.49.
-56790	Saravia ende Arent Cornelisz. inde Disputatie.
-56869	Aeb.13.8.
-56956	Catec.10.
-57057	Gen.18.25.
-57065	Os. 11.9.
-57066	Gene.6.6.
-57073	Ioa.3.10.
-57075	Eze.33.21.18.23.32.
-57081	Ier.18.18.26.3.18.
-57087	ps.107.145.
-57098	Eze.33.11.
-57100	Isa.5.3.
-57106	Ex.32.33.
-57113	Catechis. Vrag.60.
-57292	Catec.10.
-57362	Cat.60.7.5.
-57381	Cat.114.
-57736	Justif. van Leyden H.I.
-57772	Siet den Brief aen den Coninck, by de belydenis des geloofs Anno 1566.
-58058	Mat.5,11.
-58065	1.Pet.4.14.
-58070	Mat.23.37.11.25.
-58141	Gal.1.10.6.12.
-58148	Ier.6.14.
-58166	Luc.6.26.
-58173	Rom.16.18.
-58186	Mat.24.49.
-58192	Psal.52.4.5.6.
-58283	Deut.19.19. Pro.19.5.
-58289	Ps.65.5.
-58296	Ps.15.3. Rom.1.29.
-58302	Mat.7,5. Rom.2,1.
-58312	Ioan.8.44.
-58325	Sus.6.2. Pro.12.12. Eze.18.4.
-58340	Eph.4.15.
-58355	h 1.Pet.4.8.
-58373	Severus Sulpitius Lib.2. fol.148.
-58403	Sigibertus in sijn Cronyck. Sebast. Franck in sijn Ketters Cronycke.
+1332	De peccatorum meritis contra Pelagian. lib.2. cap.6.
+1666	De temp. f[o]rm. lix.Ve.j.
+1716	De natura & gratia contra Pelagia-nos, c.69.
+1774	Mat.11. 1.Ioan.5. Dermo.de.temp.lxj. of iij.
+1968	Inst.iij.94
+2014	De Baptismo Christi.
+2102	De Institutione Mona-chali regula Cap.2.
+7225	Siet hier op de conditien by den Churfurst voor gestelt, ende gehouden int Protocol van Franckendael Voorreden † vij.verso c. Der Churfursten Raden ja sijn C. V. G. eygen woorden worden in dat Protocol oock gestelt.
+7444	Churfurst tot Franckendael derfroyeert die Gesanten der Dooperen tot den Colloquium Voorreden † vij.verso a.
+9684	j.
+9767	ij
+10025	iij.
+10168	iiij.
+10328	v.
+10433	vj.
+10484	vij.
+10582	viij.
+10706	ix.
+10787	x.
+10907	xj.
+11005	xij.
+11125	xiij.
+11230	xiiij.
+11463	xv.
+11755	xvj.
+11991	xvij.
+12466	xviij.
+12811	xix.
+13181	xx.
+13512	xxj.
+13677	xxij.
+13876	xxiij.
+14000	xxiiij.
+14251	xxv.
+14566	xxvj.
+14827	xxvij.
+15218	xxviij.
+15297	xxix.
+15729	xxx.
+16620	xxxj.
+16877	xxxij.
+17014	xxxiij.
+17073	xxxiiij.
+17115	xxxv.
+17208	xxxvj.
+17275	xxxvij.
+17464	xxxviij.
+17862	xxxix.
+18849	Luc.1. vers. 6.
+18947	Hebre.7. vers.27. Levit.16. vers.29.
+18987	Johan.17.vers.6.
+19860	Actor.5. vers.41.
+19888	Actor.5. vers. 29.
+20187	Psalm.36.v.27. Eph.5.v.33.
+20261	3.Reg.18.v.21. Iosu.24.v.24. Matt.6.v.24. Mat.22.v.37.
+20430	xlij.
+21042	xliij.
+21167	1.Joh.13.9.
+22312	xlv.
+23022	xlvj
+24250	xlvij.
+24713	xlviij.
+25350	xlix.
+28252	Gen.16.1.
+52044	Acto.4.19.
+53872	3.Reg.12.30.
+53914	Ro.14.33.
+54002	Mat.23.17.
+54177	Luc.21.15.
+54352	Act.4.19.
+55962	Catechis. Antw.
+56287	Psal.103.8.9.10.
+56298	Mich.7.18.19.
+56347	Levit.10.
+56357	1.
+56364	Respon. ad calum. Nebulonis fol. 105 Instit. iij. boec, 23. cap. f.7. f.9. f.3.6. Item 2. Boeck x, cap. f.8.
+56451	Lev.10,1.2.
+56462	Iac.2.13.
+56469	Mat.7,1,2.
+56644	Mat.26.24.
+56667	Mat.7.11.
+56677	Luc.11.11.12.13.
+57191	Num.23.19.
+57227	Art. 17.
+57266	Art. 20.
+57307	Art. 21.
+57331	Art. 34.
+57360	Ant. opte Vragen.
+57470	Vrag. 10.
+57690	Catech. Ant. 60.
+57714	Ant. 84.
+57773	Inst.9.1.48.
+57808	Inst.9.49.
+57816	Saravia ende Arent Cornelisz. inde Disputatie.
+57903	Aeb.13.8.
+57993	Catec.10.
+58096	Gen.18.25.
+58107	Os. 11.9.
+58111	Gene.6.6.
+58121	Ioa.3.10.
+58126	Eze.33.21.18.23.32.
+58138	Ier.18.18.26.3.18.
+58150	ps.107.145.
+58164	Eze.33.11.
+58169	Isa.5.3.
+58178	Ex.32.33.
+58188	Catechis. Vrag.60.
+58370	Catec.10.
+58442	Cat.60.7.5.
+58465	Cat.114.
+58822	Justif. van Leyden H.I.
+58863	Siet den Brief aen den Coninck, by de belydenis des geloofs Anno 1566.
+59175	Mat.5,11.
+59185	1.Pet.4.14.
+59194	Mat.23.37.11.25.
+59270	Gal.1.10.6.12.
+59282	Ier.6.14.
+59303	Luc.6.26.
+59313	Rom.16.18.
+59330	Mat.24.49.
+59339	Psal.52.4.5.6.
+59435	Deut.19.19. Pro.19.5.
+59447	Ps.65.5.
+59457	Ps.15.3. Rom.1.29.
+59469	Mat.7,5. Rom.2,1.
+59485	Ioan.8.44.
+59501	Sus.6.2. Pro.12.12. Eze.18.4.
+59525	Eph.4.15.
+59543	h 1.Pet.4.8.
+59566	Severus Sulpitius Lib.2. fol.148.
+59602	Sigibertus in sijn Cronyck. Sebast. Franck in sijn Ketters Cronycke.

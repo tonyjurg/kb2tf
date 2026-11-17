@@ -10,7 +10,7 @@
 @description=source author stored on an inline reference node
 @valueType=str
 
-59175	Jean Calvin
-59176	Jean Calvin
-59177	Jean Calvin
-59178	Jean Calvin
+60384	Jean Calvin
+60385	Jean Calvin
+60386	Jean Calvin
+60387	Jean Calvin

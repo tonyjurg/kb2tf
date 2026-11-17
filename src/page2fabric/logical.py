@@ -1,9 +1,4 @@
-"""Build independent logical and syntactic working data from a TEI XML source.
-
-This stage does not read or modify page images, OCR records, or word crops. It writes
-TEI token IDs and structure spans which a separate alignment artifact can link to
-physical ``Word.id`` values before Text-Fabric generation.
-"""
+"""Build token, logical, and syntactic working data from a TEI XML source."""
 from __future__ import annotations
 
 import json

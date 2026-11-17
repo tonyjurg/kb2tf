@@ -10,4 +10,4 @@
 @description=edition statement from the TEI header
 @valueType=str
 
-58504	Dit bestand biedt, behoudens een aantal hierna te noemen ingrepen, een diplomatische weergave van Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583 van D.V. Coornhert in een uitgave uit 1631. De eerste druk dateert van 1617.
+59713	Dit bestand biedt, behoudens een aantal hierna te noemen ingrepen, een diplomatische weergave van Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583 van D.V. Coornhert in een uitgave uit 1631. De eerste druk dateert van 1617.

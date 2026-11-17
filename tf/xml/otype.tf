@@ -10,24 +10,24 @@
 @description=type of each node in the Text-Fabric dataset
 @valueType=str
 
-1-58473	word
+1-59682	word
 @chapter=chapter-level division in the TEI document
-58474-58503	chapter
+59683-59712	chapter
 @document=the complete TEI document and its running-text extent
-58504	document
+59713	document
 @heading=heading associated with a following paragraph
-58505-58556	heading
+59714-59765	heading
 @paragraph=paragraph of running text in the TEI document
-58557-59168	paragraph
+59766-60377	paragraph
 @reference=inline source citation encoded in the TEI
-59169-59191	reference
+60378-60400	reference
 @section=section-level division in the TEI document
-59192-59215	section
+60401-60424	section
 @sentence=sentence span inferred from terminal punctuation
-59216-62384	sentence
+60425-63593	sentence
 @speaker=speaker label encoded in the TEI
-62385-62446	speaker
+63594-63655	speaker
 @subsentence=comma-delimited subsentence span within a sentence
-62447-71061	subsentence
+63656-72270	subsentence
 @tei_page=running-text span between TEI page-break markers
-71062-71134	tei_page
+72271-72343	tei_page

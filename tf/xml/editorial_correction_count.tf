@@ -10,4 +10,4 @@
 @description=number of correction notes in the TEI header
 @valueType=int
 
-58504	40
+59713	40

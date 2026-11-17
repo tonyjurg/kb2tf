@@ -1,4 +1,4 @@
-"""Create a standalone Text-Fabric dataset from TEI XML, without scan data."""
+"""Create a Text-Fabric dataset from a TEI XML edition."""
 from __future__ import annotations
 
 import re
@@ -9,7 +9,7 @@ from typing import Dict, Iterable, List, Sequence, Tuple
 
 from . import __version__
 from .logical import _tag, build_logical_data
-from .schema import safe_id
+from .pos import annotate_logical_data
 
 
 _DESCRIPTIONS = {
@@ -25,6 +25,13 @@ _DESCRIPTIONS = {
     "xml_word_id": "stable token identifier from the TEI token stream",
     "word_no": "sequential word number in the TEI running-text stream",
     "text": "diplomatic token text from the TEI running text",
+    "pos": "TDN part-of-speech tag assigned by the INT GaLAHaD historical Dutch model",
+    "pos_type": "coarse TDN category parsed from the full GaLAHaD POS tag",
+    "pos_features": "feature bundle retained verbatim from the detailed TDN POS tag, including grammatical morphology",
+    "lemma": "historical Dutch lemma assigned by the INT GaLAHaD model",
+    "resp": "GaLAHaD annotation source, such as a historical lexicon or fallback model",
+    "punct_pos": "GaLAHaD POS tag for punctuation associated with this token",
+    "punct_resp": "GaLAHaD annotation source for associated punctuation",
     "after": "spacing after the token for Text-Fabric text display",
     "norm": "same as diplomatic TEI token text; no modernization applied",
     "text_stream": "source stream classification for the word slot",
@@ -145,26 +152,28 @@ def _header_features(root: ET.Element, doc_id: str, xml_path: Path) -> dict:
     }.items() if value != "" and value is not None}
 
 
-def export_xml_tf(xml_path, out_dir, doc_id: str = "") -> dict:
+def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagger_cwd=None,
+                  tagger_url=None) -> dict:
     """Write a TF corpus from TEI body text and TEI-derived structure only.
 
-    Running paragraph text supplies word slots. Headings stay on heading nodes;
-    cover/title text stays on the document node; note text becomes reference
-    features on its nearest running-text word rather than additional word slots.
+    All TEI body text streams supply token slots. Structural and citation nodes
+    preserve their context while ``text_stream`` distinguishes running text,
+    headings, notes, title text, and other paratext.
     """
     xml_path, out = Path(xml_path), Path(out_dir)
-    doc_id = doc_id or safe_id(xml_path.stem)
+    doc_id = doc_id or re.sub(r"[^A-Za-z0-9_-]+", "_", xml_path.stem).strip("_") or "document"
     source_file = xml_path.name
     data = build_logical_data(xml_path, doc_id)
+    annotations = annotate_logical_data(data, tagger_command, tagger_cwd, tagger_url)
     root = ET.parse(xml_path).getroot()
     tokens = data["tokens"]
-    running_tokens = [token for token in tokens if token.get("running_text")]
-    if not running_tokens:
-        raise ValueError("TEI body contains no running paragraph text")
+    if not tokens:
+        raise ValueError("TEI body contains no text tokens")
 
-    slot_by_seq = {token["seq"]: slot for slot, token in enumerate(running_tokens, start=1)}
+    slot_by_seq = {token["seq"]: slot for slot, token in enumerate(tokens, start=1)}
     token_by_seq = {token["seq"]: token for token in tokens}
-    slot_count = len(running_tokens)
+    slot_count = len(tokens)
+    running_text_count = sum(bool(token.get("running_text")) for token in tokens)
     metadata = _header_features(root, doc_id, xml_path)
     titleblock_text = next((node.get("text", "") for node in data["logical_nodes"]
                             if node["type"] == "titleblock"), "")
@@ -193,7 +202,7 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "") -> dict:
     page_groups = []
     group = []
     group_label = None
-    for token in running_tokens:
+    for token in tokens:
         label = token.get("page_label", "")
         if group and label != group_label:
             page_groups.append((group_label, group))
@@ -379,14 +388,22 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "") -> dict:
 
     feature_records: Dict[str, List[Tuple[int, object]]] = defaultdict(list)
     int_features = {"word_no", "running_text", "tei_page_no", "syntactic_no", "editorial_correction_count"}
-    for slot, token in enumerate(running_tokens, start=1):
+    for slot, token in enumerate(tokens, start=1):
         feature_records["xml_word_id"].append((slot, token["id"]))
         feature_records["word_no"].append((slot, slot))
         feature_records["text"].append((slot, token["text"]))
+        annotation = annotations.get(token["seq"], {})
+        if annotation.get("pos"):
+            feature_records["pos"].append((slot, annotation["pos"]))
+        if annotation.get("lemma"):
+            feature_records["lemma"].append((slot, annotation["lemma"]))
+        for feature in ("pos_type", "pos_features", "resp", "punct_pos", "punct_resp"):
+            if annotation.get(feature):
+                feature_records[feature].append((slot, annotation[feature]))
         feature_records["norm"].append((slot, token["text"]))
         feature_records["after"].append((slot, " " if slot < slot_count else ""))
-        feature_records["text_stream"].append((slot, "running_text"))
-        feature_records["running_text"].append((slot, 1))
+        feature_records["text_stream"].append((slot, token.get("text_stream", "paratext")))
+        feature_records["running_text"].append((slot, int(bool(token.get("running_text")))))
         feature_records["paragraph_id"].append((slot, token.get("paragraph_id", "")))
         feature_records["logical_path"].append((slot, "/".join(token.get("logical_path", []))))
         feature_records["page_label"].append((slot, token.get("page_label", "")))
@@ -441,9 +458,13 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "") -> dict:
         encoding="utf-8", newline="\n")
 
     type_counts = {node_type: len(entries) for node_type, entries in by_type.items()}
-    return {"doc": doc_id, "words": slot_count, "running_text_tokens": slot_count,
+    return {"doc": doc_id, "words": slot_count, "tokens": slot_count,
+            "running_text_tokens": running_text_count,
             "logical_nodes": sum(count for kind, count in type_counts.items()
                                  if kind not in {"document", "tei_page", "sentence", "subsentence"}),
             "syntactic_nodes": type_counts.get("sentence", 0) + type_counts.get("subsentence", 0),
             "tei_pages": type_counts.get("tei_page", 0), "margin_and_foot_notes_as_features": annotation_count,
-            "node_types": type_counts, "out": str(out)}
+            "node_types": type_counts,
+            "annotated_words": sum(bool(value.get("pos") or value.get("lemma")) for value in annotations.values()),
+            "annotated_punctuation": sum(bool(value.get("punct_pos")) for value in annotations.values()),
+            "out": str(out)}

@@ -10,4 +10,4 @@
 @description=author from the TEI header
 @valueType=str
 
-58504	D.V. Coornhert
+59713	D.V. Coornhert

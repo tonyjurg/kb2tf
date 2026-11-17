@@ -10,4 +10,4 @@
 @description=TEI format identifier
 @valueType=str
 
-58504	DBNL-TEI 1
+59713	DBNL-TEI 1

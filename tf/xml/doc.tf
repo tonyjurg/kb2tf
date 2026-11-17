@@ -10,4 +10,4 @@
 @description=stable document identifier derived from the TEI file
 @valueType=str
 
-58504	ned-kbn-all-00014312-001
+59713	coor001disp02_01
