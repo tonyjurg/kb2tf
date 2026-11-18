@@ -1,18 +1,17 @@
 # kb2tf
 
 The name combines **KB** for Koninklijke Bibliotheek, **2** for “to”, and **TF** for Text-Fabric:
-this package converts KB XML-TEI editions into Text-Fabric datasets. The name reflects the
-project’s focus on a reusable TEI-to-corpus workflow, rather than the earlier page-image/OCR
-workflow.
+this package converts KB XML-TEI editions into Text-Fabric datasets.
 
-Convert XML-TEI editions of Koninklijke Bibliotheek books in Dutch (1500–1700) into richly
+The code can convert XML-TEI editions of Koninklijke Bibliotheek books in Dutch (1500–1700) into richly
 annotated [Text-Fabric](https://annotation.github.io/text-fabric/) datasets for corpus research
 with Text-Fabric or [Context-Fabric](https://context-fabric.ai/).
 
 The TEI edition is the source of truth. The converter preserves diplomatic tokens from running
 text and other TEI body streams and adds document metadata, page spans, divisions, paragraphs,
-headings, references, speakers, sentences, and subsentences as linked Text-Fabric nodes. Optional
-historical Dutch analysis adds TDN part-of-speech tags and lemmas to the same word slots.
+headings, references, speakers, sentences, and subsentences as linked Text-Fabric nodes.
+
+A still under development option is to  historical Dutch part-of-speech tags and lemmas to the same word slots.
 
 ## Install
 
@@ -21,9 +20,7 @@ python -m venv .venv
 python -m pip install -e '.[tf]'
 ```
 
-This installs the `kb2tf` Python package and the `kb2tf` command-line tool. If upgrading from the
-older package name, reinstall from this checkout and rename the optional user settings file from
-`.page2fabric.json` to `.kb2tf.json`.
+This installs the `kb2tf` Python package and the `kb2tf` command-line tool. 
 
 The converter itself uses Python's standard library. The `tf` extra installs Text-Fabric for loading
 and validating a dataset; the generated `.tf` files can also be read by Context-Fabric.
@@ -170,6 +167,8 @@ are large, and ByT5 lemmatization can make a full-book run take a while.
 
 ### Docker service (recommended for querying)
 
+Note: this is an option still under construction!
+
 Docker can build a local GaLAHaD image and expose a small TEI-over-HTTP service. The Docker build
 fetches the upstream runner and model repositories and their Git LFS assets; it does not copy
 those assets into this source repository. You need Docker Desktop (or Docker Engine with Compose),
@@ -237,7 +236,6 @@ Text-Fabric graph model and requires the standard `otype`, `oslots`, and `otext`
 ## Scope
 
 This package focuses on KB XML-TEI editions. It does not download books, perform OCR, or process
-page images. TEI structures that are not recognized as named node types are preserved as division
-types where possible; book-specific TEI variants may need additional mappings.
+page images. TEI structures that are not recognized as named node types are preserved as features attached to word nodes  possible; book-specific TEI variants may need additional mappings or even changes in the code.
 
 Licence: MIT.
