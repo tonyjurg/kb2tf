@@ -29,7 +29,7 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=document identifier supplied by the user or derived from the XML filename
 @valueType=str
 

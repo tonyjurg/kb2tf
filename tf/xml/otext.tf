@@ -31,7 +31,7 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=Text-Fabric text formats and section navigation
 @sectionFeatures=doc,logical_id
 @sectionTypes=document,chapter,section

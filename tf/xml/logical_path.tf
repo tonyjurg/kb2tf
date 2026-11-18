@@ -29,7 +29,7 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=slash-separated IDs of logical TEI ancestors containing this word slot
 @valueType=str
 
@@ -93,27 +93,27 @@
 58	titleblock-000001/chapter-000001/paragraph-000006
 59	titleblock-000001/chapter-000001/paragraph-000006
 60	titleblock-000001/chapter-000001/paragraph-000006
-61	titleblock-000001/chapter-000001/paragraph-000008
-62	titleblock-000001/chapter-000001/paragraph-000008
-63	titleblock-000001/chapter-000001/paragraph-000008
-64	titleblock-000001/chapter-000001/paragraph-000008
-65	titleblock-000001/chapter-000001/paragraph-000008
-66	titleblock-000001/chapter-000001/paragraph-000008
-67	titleblock-000001/chapter-000001/paragraph-000008
-68	titleblock-000001/chapter-000001/paragraph-000008
-69	titleblock-000001/chapter-000001/paragraph-000008
-70	titleblock-000001/chapter-000001/paragraph-000008
-71	titleblock-000001/chapter-000001/paragraph-000008
-72	titleblock-000001/chapter-000001/paragraph-000008
-73	titleblock-000001/chapter-000001/paragraph-000008
-74	titleblock-000001/chapter-000001/paragraph-000008
-75	titleblock-000001/chapter-000001/paragraph-000008
-76	titleblock-000001/chapter-000001/paragraph-000008
-77	titleblock-000001/chapter-000001/paragraph-000008
-78	titleblock-000001/chapter-000001/paragraph-000008
-79	titleblock-000001/chapter-000001/paragraph-000008
-80	titleblock-000001/chapter-000001/paragraph-000008
-81	titleblock-000001/chapter-000001/paragraph-000008
+61	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+62	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+63	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+64	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+65	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+66	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+67	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+68	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+69	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+70	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+71	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+72	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+73	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+74	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+75	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+76	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+77	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+78	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+79	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+80	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
+81	titleblock-000001/chapter-000001/figure-000001/paragraph-000008
 82	titleblock-000001/chapter-000001/paragraph-000009
 83	titleblock-000001/chapter-000001/paragraph-000011
 84	titleblock-000001/chapter-000001/paragraph-000011

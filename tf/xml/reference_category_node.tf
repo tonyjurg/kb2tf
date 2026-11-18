@@ -29,30 +29,30 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=citation category stored on the reference node
 @valueType=str
 
-60378	other_source
-60379	other_source
-60380	biblical
-60381	biblical
-60382	biblical
-60383	biblical
-60384	reformer_or_contemporary
-60385	reformer_or_contemporary
-60386	reformer_or_contemporary
-60387	reformer_or_contemporary
-60388	biblical
-60389	biblical
-60390	biblical
-60391	biblical
-60392	biblical
-60393	biblical
-60394	biblical
-60395	biblical
-60396	biblical
-60397	biblical
-60398	biblical
-60399	biblical
-60400	other_source
+61131	other_source
+61132	other_source
+61133	biblical
+61134	biblical
+61135	biblical
+61136	biblical
+61137	reformer_or_contemporary
+61138	reformer_or_contemporary
+61139	reformer_or_contemporary
+61140	reformer_or_contemporary
+61141	biblical
+61142	biblical
+61143	biblical
+61144	biblical
+61145	biblical
+61146	biblical
+61147	biblical
+61148	biblical
+61149	biblical
+61150	biblical
+61151	biblical
+61152	biblical
+61153	other_source

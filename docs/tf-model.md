@@ -13,6 +13,15 @@ also has its own `@description` and `@valueType`. Values such as `xmlEditorialNo
 `xmlEditionStatement` are copied from the supplied TEI header; they describe the transcription
 and its editorial interventions rather than annotations inferred by kb2tf.
 
+The TEI exporter also preserves source structures that are present in this edition: original TEI
+tag names, IDs, and attributes on structural nodes; rendition-bearing `markup` spans for `<hi>`;
+typed division and paragraph/head nodes; `<figure>` text; anchored `interpretation` nodes from
+`<interp>`; and `media_pointer` nodes for `<xptr>`. Page nodes retain both `<pb n>` and `<pb ed>`.
+`logical_parent` follows TEI nesting, `logical_next` follows sibling order, and
+`annotation_anchor` connects text-free interpretation or media-pointer nodes to a nearby word.
+These are source-encoded facts; interpretation of citation authors/categories remains
+rule-based and should be treated as a discovery aid.
+
 ## Core layers
 
 | Node or feature | Meaning |

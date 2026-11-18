@@ -29,7 +29,7 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=value of div @type on a TEI division node
 @valueType=str
 
@@ -63,27 +63,27 @@
 59710	chapter
 59711	chapter
 59712	chapter
-60401	section
-60402	section
-60403	section
-60404	section
-60405	section
-60406	section
-60407	section
-60408	section
-60409	section
-60410	section
-60411	section
-60412	section
-60413	section
-60414	section
-60415	section
-60416	section
-60417	section
-60418	section
-60419	section
-60420	section
-60421	section
-60422	section
-60423	section
-60424	section
+61154	section
+61155	section
+61156	section
+61157	section
+61158	section
+61159	section
+61160	section
+61161	section
+61162	section
+61163	section
+61164	section
+61165	section
+61166	section
+61167	section
+61168	section
+61169	section
+61170	section
+61171	section
+61172	section
+61173	section
+61174	section
+61175	section
+61176	section
+61177	section

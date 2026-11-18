@@ -29,7 +29,7 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=author name inferred from citation wording, when recognized
 @valueType=str
 
@@ -200,7 +200,7 @@
 57773	Jean Calvin
 57808	Jean Calvin
 57816	Adrianus Saravia
-60384	Jean Calvin
-60385	Jean Calvin
-60386	Jean Calvin
-60387	Jean Calvin
+61137	Jean Calvin
+61138	Jean Calvin
+61139	Jean Calvin
+61140	Jean Calvin

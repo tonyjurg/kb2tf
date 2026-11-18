@@ -29,7 +29,7 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=type of each node in the Text-Fabric dataset
 @valueType=str
 
@@ -38,19 +38,27 @@
 59683-59712	chapter
 @document=book-level node spanning all exported TEI body text slots
 59713	document
+@figure=TEI figure span, including its encoded text such as a displayed quotation
+59714	figure
 @heading=TEI head element linked to a following paragraph
-59714-59765	heading
+59715-59766	heading
+@interpretation=anchored TEI interp semantic classification
+59767-59792	interpretation
+@markup=TEI highlighted span preserving rendition and original attributes
+59793-60517	markup
+@media_pointer=TEI xptr node preserving a linked media target
+60518	media_pointer
 @paragraph=TEI p element span in the body
-59766-60377	paragraph
+60519-61130	paragraph
 @reference=inline citation or reference span encoded in the TEI
-60378-60400	reference
+61131-61153	reference
 @section=TEI division classified as a section
-60401-60424	section
+61154-61177	section
 @sentence=running-text sentence inferred from terminal punctuation
-60425-63576	sentence
+61178-64329	sentence
 @speaker=speaker name recognized in emphasized TEI text
-63577-63638	speaker
+64330-64391	speaker
 @subsentence=comma-delimited span inferred within a running-text sentence
-63639-72229	subsentence
+64392-72982	subsentence
 @tei_page=contiguous body-text slots grouped by their TEI page label
-72230-72302	tei_page
+72983-73055	tei_page

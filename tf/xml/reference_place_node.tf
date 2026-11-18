@@ -29,30 +29,30 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=note placement stored on the reference node
 @valueType=str
 
-60378	inline
-60379	inline
-60380	inline
-60381	inline
-60382	inline
-60383	inline
-60384	inline
-60385	inline
-60386	inline
-60387	inline
-60388	inline
-60389	inline
-60390	inline
-60391	inline
-60392	inline
-60393	inline
-60394	inline
-60395	inline
-60396	inline
-60397	inline
-60398	inline
-60399	inline
-60400	inline
+61131	inline
+61132	inline
+61133	inline
+61134	inline
+61135	inline
+61136	inline
+61137	inline
+61138	inline
+61139	inline
+61140	inline
+61141	inline
+61142	inline
+61143	inline
+61144	inline
+61145	inline
+61146	inline
+61147	inline
+61148	inline
+61149	inline
+61150	inline
+61151	inline
+61152	inline
+61153	inline

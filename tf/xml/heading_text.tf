@@ -29,59 +29,59 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:46:39Z
+@dateWritten=2026-11-18T23:33:00Z
 @description=full text of the TEI heading linked to its target paragraph
 @valueType=str
 
-59714	Aen den E. Hooghachtbaren, hooch-gheleerden ende Voorsienighen Heeren, mijn Heeren van den Hoogen Rade, midtsgaders sekere Gedeputeerden eenigher Steden in Hollandt, eertijdts by den Heeren Staten Ghecommitteerden ter Schickinghe vande aenghevanghen Disputatie inden Haghe.
-59715	Cort Betoogh
-59716	Aen mijne E. hoogh-achtbaere, Gheleerde, ende Voorsienighe H.H. Commissariessen in de sake der Predicanten ende Coornhert, nopende de Leere begreepen in den Nederlandtschen Catechismo.
-59717	Voor-reden.
-59718	In Haerlem den 4. Ianuarij 1583.
-59719	Coornhert aen den E. Nicolaes van der LAEN
-59720	In Haerlem den 19. Februarij, 1583.
-59721	Nadien anderen my vraghen, ist my gheoorloft den selven oock te vraghen.
-59722	In de plaetse van de beloofde schriftlijcke antwoorde, quam my den 13. Februarij, 1583. 'savondts desen Brief.
-59723	COPYE.
-59724	In Haerlem den 14. Februarij 1583.
-59725	Eersame Discrete
-59726	Eersame seer voorsienighe Discrete,
-59727	Denck-Schrift.
-59728	EDele, Eersame, Voorsienighe, Achtbaere Heeren,
-59729	Aen mijnen E.E. H.H. de Gecommitteerden by sijnder Excell. ende H.H. Staten van Hollandt, ter audientie vande Predicanten ende D. Coornhert, op desselfs Boecxken ghenaemt Proeve van de Nederlandtsche Catechismo.
-59730	Inden Haghe den 26. October 1583.
-59731	HAEGHSCHE DISPVTATIE.
-59732	Den Eedt van de Colloquenten ofte Disputanten.
-59733	Eedt vande Norarissen.
-59734	Ten selven daghe na noene, Presenten als boven.
-59735	Den xxviij. Octobris 1583. voormiddagh, Presenten als voornoemt.
-59736	Ten selven daghe naer den Middagh, Presenten als boven.
-59737	Den xxviiij. Octobris 1583. voormiddage, Presenten als boven.
-59738	Ten selven daghe naer middaghe, Presenten als boven.
-59739	Den lesten Octobris, voor ende na middage, Presenten, ut supra, praeter Wijngaerden, Foreest ende Enchuysen, voor den middage, ende Wijngaerden ende Enchuysen na den middaghe.
-59740	Den eersten Novembris, 1583. voor den middagh, Presen[t]en als boven, praeter Menijn ende Enchuysen.
-59741	Ten selven daghe naer middaghe, Presenten als boven praeter Egmondt.
-59742	Den ij. Novembris 1583. voor middaghe, Presenten als boven, praeter Kenenburgh, Menijn ende Enchuysen.
-59743	Ten selven daghe na den middagh, Presenten als boven.
-59744	Den iij. Novembris 1583. voor de middagh, Presenen ut supra, praeter, Menijn ende Enchuysen.
-59745	Den iij. Novemb. 1583 E. Hoogh-gheleerde, Voorsienighe, Achtbare Heeren.
-59746	E. seer discrete, wijse, voorsienighe Heere, besondere goede Vrundt.
-59747	Copye. In Haerlem den 8. Novemb. 1583.
-59748	In Haerlem den thienden Novemb. 1583.
-59749	Eersame seer voorsienieghe discrete Heere,
-59750	Den xxviij. Novembris 1583. verschreven Presenten, Nieuburgh, Wijngaerden, Loosen Banchem, Foreest, Suyren, Biesen, Philips cornelisz. ende Doctor Hoogherbeets van Hooren.
-59751	Den xxix. Novembris 1583. Presenten als boven.
-59752	Ten selven daghe na den noene Presenten als boven.
-59753	Den lesten Novembris, 1583. Presenten als boven, mitsgaders Kenenburgh.
-59754	Ten selven daghe na den noene Presenten als boven, praeter Kenenburgh.
-59755	Den eersten Decembris 1583. Presenten als boven, midtsgaders de Heeren van Schaghen ende Pauli.
-59756	[Een Sondaghe lestleden 27. Novembris]
-59757	Recepisse.
-59758	Copie.
-59759	Vermoghende, hoochgeleerde, groot-achtbare ende voorsienighe Heeren.
-59760	Request aen sijne Princelijcke Excellentie.
-59761	Aen mijnen E. ende voorsienigen Heeren, den Burghemeesteren ende Regeerderen der Stede van Haerlem.
-59762	Remonstrantie
-59763	Dirck Volckertsz. Coornhert aen de Synodale vergaderinghe binnen der Goude, Anno 1589.
-59764	[Fundamentale woorden ende argherlijcke Sproken vande Catechismale Leere]
-59765	Oorsake mijns schryvens alhier is mijn Conscientie, soo my selfs als 'tLandt roerende.
+59715	Aen den E. Hooghachtbaren, hooch-gheleerden ende Voorsienighen Heeren, mijn Heeren van den Hoogen Rade, midtsgaders sekere Gedeputeerden eenigher Steden in Hollandt, eertijdts by den Heeren Staten Ghecommitteerden ter Schickinghe vande aenghevanghen Disputatie inden Haghe.
+59716	Cort Betoogh
+59717	Aen mijne E. hoogh-achtbaere, Gheleerde, ende Voorsienighe H.H. Commissariessen in de sake der Predicanten ende Coornhert, nopende de Leere begreepen in den Nederlandtschen Catechismo.
+59718	Voor-reden.
+59719	In Haerlem den 4. Ianuarij 1583.
+59720	Coornhert aen den E. Nicolaes van der LAEN
+59721	In Haerlem den 19. Februarij, 1583.
+59722	Nadien anderen my vraghen, ist my gheoorloft den selven oock te vraghen.
+59723	In de plaetse van de beloofde schriftlijcke antwoorde, quam my den 13. Februarij, 1583. 'savondts desen Brief.
+59724	COPYE.
+59725	In Haerlem den 14. Februarij 1583.
+59726	Eersame Discrete
+59727	Eersame seer voorsienighe Discrete,
+59728	Denck-Schrift.
+59729	EDele, Eersame, Voorsienighe, Achtbaere Heeren,
+59730	Aen mijnen E.E. H.H. de Gecommitteerden by sijnder Excell. ende H.H. Staten van Hollandt, ter audientie vande Predicanten ende D. Coornhert, op desselfs Boecxken ghenaemt Proeve van de Nederlandtsche Catechismo.
+59731	Inden Haghe den 26. October 1583.
+59732	HAEGHSCHE DISPVTATIE.
+59733	Den Eedt van de Colloquenten ofte Disputanten.
+59734	Eedt vande Norarissen.
+59735	Ten selven daghe na noene, Presenten als boven.
+59736	Den xxviij. Octobris 1583. voormiddagh, Presenten als voornoemt.
+59737	Ten selven daghe naer den Middagh, Presenten als boven.
+59738	Den xxviiij. Octobris 1583. voormiddage, Presenten als boven.
+59739	Ten selven daghe naer middaghe, Presenten als boven.
+59740	Den lesten Octobris, voor ende na middage, Presenten, ut supra, praeter Wijngaerden, Foreest ende Enchuysen, voor den middage, ende Wijngaerden ende Enchuysen na den middaghe.
+59741	Den eersten Novembris, 1583. voor den middagh, Presen[t]en als boven, praeter Menijn ende Enchuysen.
+59742	Ten selven daghe naer middaghe, Presenten als boven praeter Egmondt.
+59743	Den ij. Novembris 1583. voor middaghe, Presenten als boven, praeter Kenenburgh, Menijn ende Enchuysen.
+59744	Ten selven daghe na den middagh, Presenten als boven.
+59745	Den iij. Novembris 1583. voor de middagh, Presenen ut supra, praeter, Menijn ende Enchuysen.
+59746	Den iij. Novemb. 1583 E. Hoogh-gheleerde, Voorsienighe, Achtbare Heeren.
+59747	E. seer discrete, wijse, voorsienighe Heere, besondere goede Vrundt.
+59748	Copye. In Haerlem den 8. Novemb. 1583.
+59749	In Haerlem den thienden Novemb. 1583.
+59750	Eersame seer voorsienieghe discrete Heere,
+59751	Den xxviij. Novembris 1583. verschreven Presenten, Nieuburgh, Wijngaerden, Loosen Banchem, Foreest, Suyren, Biesen, Philips cornelisz. ende Doctor Hoogherbeets van Hooren.
+59752	Den xxix. Novembris 1583. Presenten als boven.
+59753	Ten selven daghe na den noene Presenten als boven.
+59754	Den lesten Novembris, 1583. Presenten als boven, mitsgaders Kenenburgh.
+59755	Ten selven daghe na den noene Presenten als boven, praeter Kenenburgh.
+59756	Den eersten Decembris 1583. Presenten als boven, midtsgaders de Heeren van Schaghen ende Pauli.
+59757	[Een Sondaghe lestleden 27. Novembris]
+59758	Recepisse.
+59759	Copie.
+59760	Vermoghende, hoochgeleerde, groot-achtbare ende voorsienighe Heeren.
+59761	Request aen sijne Princelijcke Excellentie.
+59762	Aen mijnen E. ende voorsienigen Heeren, den Burghemeesteren ende Regeerderen der Stede van Haerlem.
+59763	Remonstrantie
+59764	Dirck Volckertsz. Coornhert aen de Synodale vergaderinghe binnen der Goude, Anno 1589.
+59765	[Fundamentale woorden ende argherlijcke Sproken vande Catechismale Leere]
+59766	Oorsake mijns schryvens alhier is mijn Conscientie, soo my selfs als 'tLandt roerende.

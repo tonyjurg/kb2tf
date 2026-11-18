@@ -49,11 +49,15 @@ _DESCRIPTIONS = {
     "foot_reference_text": "citation content from a TEI footnote",
     "tei_page_no": "one-based index of the contiguous TEI page-label group",
     "page_label": "label from the current TEI pb marker, when present",
+    "page_ed": "edition or milestone label from the current TEI pb marker",
     "logical_id": "kb2tf-generated identifier of a logical TEI node",
     "logical_type": "logical TEI node type",
     "logical_text": "text of a logical TEI node; nested notes are excluded from paragraphs and divisions",
     "tei_type": "value of div @type on a TEI division node",
     "tei_n": "value of div @n on a TEI division node",
+    "tei_tag": "original TEI element name represented by this node",
+    "xml_id": "xml:id retained from the original TEI element, when present",
+    "tei_attributes": "all source attributes on the represented TEI element as key=value pairs",
     "rend": "value of TEI @rend on the encoded element",
     "heading_text": "full text of the TEI heading linked to its target paragraph",
     "speaker_id": "identifier of the speaker node",
@@ -67,6 +71,10 @@ _DESCRIPTIONS = {
     "syntactic_no": "sequence number within the sentence or subsentence type",
     "syntactic_text": "text of the inferred sentence or subsentence span",
     "logical_paragraph": "ID of the TEI paragraph containing the syntactic span",
+    "pointer_target": "target URI or identifier from a TEI xptr @to attribute",
+    "interpretation_type": "TEI interp @type semantic category",
+    "interpretation_value": "TEI interp @value semantic identifier",
+    "anchor_token": "one-based token sequence used to anchor a text-free TEI annotation",
 }
 
 _NODE_DESCRIPTIONS = {
@@ -81,6 +89,10 @@ _NODE_DESCRIPTIONS = {
     "speaker": "speaker name recognized in emphasized TEI text",
     "sentence": "running-text sentence inferred from terminal punctuation",
     "subsentence": "comma-delimited span inferred within a running-text sentence",
+    "markup": "TEI highlighted span preserving rendition and original attributes",
+    "figure": "TEI figure span, including its encoded text such as a displayed quotation",
+    "media_pointer": "TEI xptr node preserving a linked media target",
+    "interpretation": "anchored TEI interp semantic classification",
 }
 
 
@@ -269,19 +281,21 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
     page_groups = []
     group = []
     group_label = None
+    group_ed = None
     for token in tokens:
         label = token.get("page_label", "")
         if group and label != group_label:
-            page_groups.append((group_label, group))
+            page_groups.append((group_label, group_ed, group))
             group = []
         group_label = label
+        group_ed = token.get("page_ed", "")
         group.append(token)
     if group:
-        page_groups.append((group_label, group))
-    for page_no, (label, page_tokens) in enumerate(page_groups, start=1):
+        page_groups.append((group_label, group_ed, group))
+    for page_no, (label, edition, page_tokens) in enumerate(page_groups, start=1):
         slots = [slot_by_seq[token["seq"]] for token in page_tokens]
         add_node(f"tei-page-{page_no:04d}", "tei_page", slots,
-                 {"tei_page_no": page_no, "page_label": label})
+                 {"tei_page_no": page_no, "page_label": label, "page_ed": edition})
 
     logical_records = data["logical_nodes"]
     paragraph_records = [record for record in logical_records if record["type"] == "paragraph"]
@@ -367,10 +381,16 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
         else:
             slots = [slot_by_seq[seq] for seq in range(
                 record["start_token"], record["end_token"] + 1) if seq in slot_by_seq]
+        if not slots and record.get("anchor_token"):
+            anchor = record["anchor_token"]
+            if anchor not in slot_by_seq:
+                anchor = min(slot_by_seq, key=lambda seq: abs(seq - anchor))
+            slots = [slot_by_seq[anchor]]
         if not slots:
             continue
         features = {"logical_id": record["id"], "logical_type": kind}
-        for feature in ("tei_type", "tei_n", "rend", "reference_category",
+        for feature in ("tei_tag", "xml_id", "tei_attributes", "tei_type", "tei_n", "rend",
+                        "pointer_target", "interpretation_type", "interpretation_value", "anchor_token", "reference_category",
                         "reference_place", "reference_marker", "reference_author", "speaker_name"):
             if record.get(feature):
                 features[feature] = record[feature]
@@ -454,7 +474,7 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
             stream.write(f"{node_id}\t{_tf_ranges(record['slots'])}\n")
 
     feature_records: Dict[str, List[Tuple[int, object]]] = defaultdict(list)
-    int_features = {"word_no", "running_text", "tei_page_no", "syntactic_no", "editorial_correction_count"}
+    int_features = {"word_no", "running_text", "tei_page_no", "syntactic_no", "editorial_correction_count", "anchor_token"}
     for slot, token in enumerate(tokens, start=1):
         feature_records["xml_word_id"].append((slot, token["id"]))
         feature_records["word_no"].append((slot, slot))
@@ -508,10 +528,27 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
         if target_index is not None:
             heading_edges.append((node_id, node_ids[target_index]))
 
+    siblings = defaultdict(list)
+    for index, record in enumerate(nodes):
+        if record["layer"] == "logical" and record["parent"]:
+            siblings[record["parent"]].append((record["slots"][0], index))
+    logical_next_edges = []
+    for sibling_group in siblings.values():
+        ordered = [index for _, index in sorted(sibling_group)]
+        logical_next_edges.extend((node_ids[left], node_ids[right])
+                                  for left, right in zip(ordered, ordered[1:]))
+    annotation_anchor_edges = []
+    for index, record in enumerate(nodes):
+        anchor_seq = record["features"].get("anchor_token")
+        if anchor_seq and record["slots"] and record["type"] in {"interpretation", "media_pointer"}:
+            annotation_anchor_edges.append((node_ids[index], record["slots"][0]))
+
     for name, description, edges in (
         ("logical_parent", "edge from a logical node to its parent logical node", logical_edges),
         ("syntactic_parent", "edge from each subsentence to its sentence", syntactic_edges),
         ("heading_target", "paragraph introduced by a TEI heading", heading_edges),
+        ("logical_next", "next logical sibling in TEI document order", logical_next_edges),
+        ("annotation_anchor", "text-free TEI interpretation or media pointer linked to its anchor word", annotation_anchor_edges),
     ):
         _feature_file(out / f"{name}.tf", "edge", dataset_name, metadata, source_file,
                       description, "int", edges)

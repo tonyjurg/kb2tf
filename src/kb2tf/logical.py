@@ -101,6 +101,7 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
     logical_nodes: List[dict] = []
     counters: Dict[str, int] = {}
     page_label = ""
+    page_ed = ""
 
     def add_node(kind: str, attrs: dict, parent: Optional[str], start: int, text="") -> dict:
         counters[kind] = counters.get(kind, 0) + 1
@@ -129,6 +130,7 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
                 current["logical_path"] = current.get("logical_path", []) + [ref["id"]]
             tokens.append({"seq": seq, "id": f"w-{seq:07d}", "text": match.group(),
                            "page_label": current.get("page_label", ""),
+                           "page_ed": current.get("page_ed", ""),
                            "logical_path": list(current.get("logical_path", [])),
                            "paragraph_id": current.get("paragraph_id", ""),
                            "note_id": current.get("note_id", ""),
@@ -138,7 +140,7 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
                            "running_text": bool(current.get("running_text", False))})
 
     def visit(element, state: dict):
-        nonlocal page_label
+        nonlocal page_label, page_ed
         tag = _tag(element)
         current = dict(state)
         current["page_label"] = page_label
@@ -161,22 +163,27 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
             current["running_text"] = True
         if tag == "pb":
             page_label = element.get("n", "")
+            page_ed = element.get("ed", "")
             current["page_label"] = page_label
+            current["page_ed"] = page_ed
         parent_id = current.get("logical_parent", "")
         start = len(tokens) + 1
         full_text = _plain(element)
         reading_text = _plain_without_notes(element) if tag in {"div", "p"} else full_text
+        source_attrs = {"tei_tag": tag, "xml_id": element.get("{http://www.w3.org/XML/1998/namespace}id", ""),
+                        "tei_attributes": " ".join(f"{key}={value}" for key, value in sorted(element.attrib.items()))}
         node = None
+        span_nodes = []
         if tag == "div":
             kind = element.get("type") or "division"
-            node = add_node(kind, {"tei_type": element.get("type", ""),
+            node = add_node(kind, {**source_attrs, "tei_type": element.get("type", ""),
                                    "tei_n": element.get("n", "")},
                             parent_id, start, reading_text)
             current["logical_parent"] = node["id"]
             current["logical_path"] = current.get("logical_path", []) + [node["id"]]
         elif tag in {"p", "head"}:
             kind = "heading" if tag == "head" else "paragraph"
-            node = add_node(kind, {"rend": element.get("rend", "")},
+            node = add_node(kind, {**source_attrs, "rend": element.get("rend", "")},
                             parent_id, start, reading_text)
             current["logical_parent"] = node["id"]
             current["logical_path"] = current.get("logical_path", []) + [node["id"]]
@@ -184,7 +191,7 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
             if tag == "p":
                 current["paragraph_start"] = start
         elif tag == "cf":
-            node = add_node("titleblock", {}, parent_id, start, full_text)
+            node = add_node("titleblock", source_attrs, parent_id, start, full_text)
             current["logical_parent"] = node["id"]
             current["logical_path"] = current.get("logical_path", []) + [node["id"]]
         elif tag == "note":
@@ -192,6 +199,7 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
             ref_category, ref_author = _reference_details(note_text)
             anchor_token = len(tokens) if len(tokens) >= current.get("paragraph_start", start) else start
             node = add_node("reference", {
+                **source_attrs,
                 "reference_category": ref_category,
                 "reference_author": ref_author,
                 "reference_place": element.get("place", ""),
@@ -204,15 +212,20 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
             current["reference_id"] = node["id"]
             current["note_id"] = node["id"]
         elif tag == "hi":
+            markup = add_node("markup", {**source_attrs, "rend": element.get("rend", "")},
+                              parent_id, start, full_text)
+            span_nodes.append(markup)
             speaker = _speaker_name(full_text) if not current.get("reference_id") else ""
             if speaker:
-                node = add_node("speaker", {"speaker_name": speaker}, parent_id, start, full_text)
+                node = add_node("speaker", {**source_attrs, "rend": element.get("rend", ""),
+                                             "speaker_name": speaker}, parent_id, start, full_text)
                 current["logical_parent"] = node["id"]
                 current["logical_path"] = current.get("logical_path", []) + [node["id"]]
                 current["speaker"] = speaker
             elif not current.get("reference_id") and (BIBLE_BOOK_RE.search(full_text) or SOURCE_CUE_RE.search(full_text)):
                 ref_category, ref_author = _reference_details(full_text)
                 node = add_node("reference", {
+                    **source_attrs,
                     "reference_category": ref_category,
                     "reference_author": ref_author,
                     "reference_place": "inline",
@@ -220,6 +233,20 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
                 current["logical_parent"] = node["id"]
                 current["logical_path"] = current.get("logical_path", []) + [node["id"]]
                 current["reference_id"] = node["id"]
+        elif tag == "figure":
+            node = add_node("figure", source_attrs, parent_id, start, full_text)
+            current["logical_parent"] = node["id"]
+            current["logical_path"] = current.get("logical_path", []) + [node["id"]]
+        elif tag == "xptr":
+            node = add_node("media_pointer", {**source_attrs, "pointer_target": element.get("to", ""),
+                                               "anchor_token": max(1, start - 1)},
+                            parent_id, start, full_text)
+        elif tag == "interp":
+            node = add_node("interpretation", {**source_attrs,
+                                                "interpretation_type": element.get("type", ""),
+                                                "interpretation_value": element.get("value", ""),
+                                                "anchor_token": start},
+                            parent_id, start)
 
         emit(element.text, current)
         child_state = current
@@ -231,9 +258,12 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
             if _tag(child) == "pb":
                 child_state = dict(child_state)
                 page_label = child.get("n", "")
+                page_ed = child.get("ed", "")
                 child_state["page_label"] = page_label
+                child_state["page_ed"] = page_ed
             visit(child, child_state)
             child_state["page_label"] = page_label
+            child_state["page_ed"] = page_ed
             tail = child.tail or ""
             prior = child_text
             if _needs_boundary(prior, tail):
@@ -242,8 +272,10 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
             previous = tail or prior
         if node is not None:
             node["end_token"] = len(tokens)
+        for span_node in span_nodes:
+            span_node["end_token"] = len(tokens)
 
-    visit(body, {"logical_path": [], "page_label": ""})
+    visit(body, {"logical_path": [], "page_label": "", "page_ed": ""})
 
     syntactic_nodes: List[dict] = []
     sentence_no = clause_no = 0
