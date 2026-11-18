@@ -1,13 +1,36 @@
 @node
 @name=Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583
-@version=0.1
-@writtenBy=kb2tf 0.2.0
+@version=0.2.0
+@author=D.V. Coornhert
+@title=Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583
+@converters=Tony Jurg
 @converter=kb2tf
 @converterVersion=0.2.0
+@converterSourceLocation=https://github.com/tonyjurg/kb2tf/tree/main/src/kb2tf
 @repository=https://github.com/tonyjurg/kb2tf
-@sourceFormat=TEI XML
+@dataSource=exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195 D.V. Coornhert, Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583. Jacob Aertsz. Colom, Amsterdam 1631 (uitgave)
+@dataSourceFormat=DBNL-TEI 1
+@dataSourceLocation=https://www.dbnl.org/tekst/coor001disp02_01/
+@dataSourceEncoding=Wijze van coderen: standaard
+@dataSourceLanguage=Nederlands
+@dataSourcePublicationDate=2013 dbnl
+@xmlDoctype=TEI.2 PUBLIC "-//DBNL//DTD TEI.2 XML//NL" "https://www.dbnl.org/xml/dtd/teixlite.dtd"
+@xmlPublicId=-//DBNL//DTD TEI.2 XML//NL
+@xmlSystemId=https://www.dbnl.org/xml/dtd/teixlite.dtd
+@sourceFormat=TEI.2 XML
 @sourceFile=coor001disp02_01.xml
-@description=text content of a logical TEI node
+@xmlSourceDate=2013-06-17: colofon toegevoegd
+@xmlVersion=DBNL-TEI 1
+@xmlSourceIdentifier=coor001disp02_01
+@xmlSourceCopy=exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195
+@xmlEditionStatement=Dit bestand biedt, behoudens een aantal hierna te noemen ingrepen, een diplomatische weergave van Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583 van D.V. Coornhert in een uitgave uit 1631. De eerste druk dateert van 1617.
+@xmlEditorialNotes=Een deel van de tekst is moeilijk leesbaar. Dat is steeds aangegeven tussen vierkante haken. | Op folia cccclviiv en cccclviiv zijn koppen toegevoegd tussen vierkante haken. | fol. ccccxxixr: insgelilxc → insgelicx: ‘'tselve by my verdruckt, insgelicx mede der selver Delfsche Predicanten’. | fol. ccccxxixr: Dispntatien → Disputatien: ‘hoe dat ter Disputatien afscheyt uyten voorghemelder begonnen’. | fol. ccccxxxiiv: eude → ende: ‘dat ghy de sake wel grondigh wilt inzien, ende niet dan waerheydt voorstellen’. | fol. ccccxxxivr: creffen → treffen: ‘Ende en sullen gheene andere bewijsingen treffen of ghelden’. | fol. ccccxxxivr: Canontjcke → Canonijcke: ‘alleen die ghenomen sullen wesen uyt de Canonijcke Bybelsche Schriften’. | fol. ccccxxxivv: iu → in: ‘en Predicanten mijne partyen, soo zy selfs in Druck verclaren’. | fol. ccccxxxviir: hondt → houdt: ‘of ghy sulcx vanden herboren mensche houdt dan niet’. | fol. ccccxxxviiv: qnestionis → questionis: ‘sprekende de statu questionis, segghen wy’. | fol. ccccxxxviiir: luydeu → luyden: ‘uyt de voorgaende handelinghe u luyden verstant te wesen’. | fol. ccccxxxviiir: onderhonden → onderhouden: ‘de gheboden Gods niet volcomelijck en moghen onderhouden’. | fol. ccccxxxviiir: nL → uL: ‘waerachtigh te zijn, ende soude uL. toestaen sulckx te bewijsen’. | fol. ccccxxxviiiv: veestaen → verstaen: ‘waer tegen de Catechismus niet en leert, verstaen zijnde’. | fol. ccccxxxviiiv: eeninighe → eenighe: ‘connen doen, niet een, ofte twee, ofte eenighe stucken’. | fol. ccccxxxixr: ghedaeu → ghedaen: ‘Sal dat werck ghedaen worden ofte gheschieden, soo moetet’. | fol. ccccxxxixv: vernomeu → vernomen: ‘ghehoort, ende weynigh, ja niet altoos vernomen’. | fol. ccccxlr: ouderhout → onderhout: ‘Die mijn gheboden heeft ende die onderhout die is die my lief heeft’. | fol. ccccxlv: souoe → soude: ‘Men soude moeten bewijsen eenen herbooren mensche’. | fol. ccccxlir: tegeuwoordelijck → tegenwoordelijck: ‘Eersame Heeren Commissarisen hier tegenwoordelijck bewillight is’. | fol. ccccxlir: geesteljik → geestelijk: ‘onderwijst hem, ghy die geestelijk zijt, met den gheest’. | fol. ccccxliv: ean → can: ‘dat niemant de gheboden Gods volbrenghen of houden can’. | fol. ccccxli: voorgtnomen → voorgenomen: ‘Doch eer ick aen mijn voorgenomen bewijsinge comen’. | fol. ccccxliir: herteu → herten: ‘die God maer lief heeft met halver of ghedeelder herten’. | fol. ccccxliiv: Cod → God: ‘Die uyt God ghebooren is en sondight niet’. | fol. ccccxliiir: iu → in: ‘Ten sy dat u L. een questie in meer questien bedeelen wilt’. | fol. ccccxliiir: propoosttn → propoosten: ‘Iohannis seer wel dient tot bewijsinghe van mijne propoosten’. | fol. ccccxliiir: uiet → niet: ‘my dunckt dat u L. onse woorden niet wel en heeft verstaen’. | fol. ccccxliiir: volcomertlijck → volcomentlijck: ‘gheboden vander Liefde (daer af wy nu handelen) volcomentlijck mach volbrenghen’. | fol. ccccxliiir: Iouck → Ionck: ‘uytlegghende dat Ionck ofte oudt vande Kinderen Godts dese eyghenschap hebben moeten’. | fol. ccccxlivr: njet → niet: ‘dat wy niet machtigh en zijn het minste jota vande Wet’. | fol. ccccxlivv: Discipuleu → Discipulen: ‘als hy antwoort tot zijnen Discipulen, die hem vraeghden’. | fol. ccccxlivv: eude → ende: ‘Teghen de vromigheydt des gheloofs die in Iosua ende Helia bevonden is’. | fol. ccccxlivv: vau → van: ‘onse leere te vergelijckenen met de leere van Baals Papen’. | fol. ccccxlvr: eyn → zyn: ‘in desen leven alle onvolkomen ende met sonden bevleckt zyn’. | fol. ccccxlvr: Aerdeu → Aerden: ‘dat heeft hy ghedaen inden Hemel, inder Aerden, inder Zee’. | fol. ccccxlviir: vooorbeelt → voorbeelt: ‘Iongheren voor te stellen tot een voorbeelt des Christelijcken levens’. | fol. ccccxlviiv: volcomemelijck → volcomelijck: ‘niet voor een deel, of onvolcomelijck, maer gheheelijck ende volcomelijck’. | fol. ccccxlviiir: adghe → daghe: ‘bereyt sal vinden ten bestelden daghe aldaer inden Haghe te verschijnen’. | fol. cccclxr: Het onjuiste paginanummer ccccxlxr is verbeterd in cccclxr.
+@xmlEditorialNoteCount=40
+@editors=RK
+@institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
+@writtenBy=kb2tf 0.2.0 (Text-Fabric format)
+@dateWritten=2026-11-18T22:16:18Z
+@description=text of a logical TEI node; nested notes are excluded from paragraphs and divisions
 @valueType=str
 
 59683	DISPVTATIEOver den Catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-haghe in Hollandt, Anno 1583. Ter Ordonnantie vande Moghende H.H. Staten van Hollandt ende West-Vrieslant, ende zijn Princelijcke Excell. Wilhelmus van Nassouwen, in't bywesen ende bestieren van hare Gecommitteerde. Tusschen Dirck Volckaertsz. Coornhart: ende Saravia D. inde Theologie, gheassisteert met Arent Cornelisz. ende andere Predicanten. Exod. 14.4: Ende de HEERE tooch voor hen des daechs in een wolckcalomme, ende des nachts in een vierige calomme. T'AMSTERDAM, ByIacob Aertsz. Colom, Boeck-verkooper op't Water, in de Vyerighe Colom. 1631.
@@ -699,34 +722,51 @@
 60422	Recepisse. Ontfanghen op huyden den neghenden Decembris, 1583. de Replijcke van Dirck Volckertsz. Coornhert, teghens de Predicanten des Godlijcken Woort, volghende d'Ordonnantie ende resolutie vande Heeren vanden Hooghen Rade ende Ghedeputeerden vande Steden van Hollant daer toe ghecommitteert, Actum ten daghe ende Iare ut supra.
 60423	Ick ondergheschreven hebbe dese Copie met den originalen Brief ghelevert in handen vanden Secretaris Waghewijns, present den Griffier Geniets, wesende beyde inde Griffe vanden Hooghen Raedt, datum den neghenthienden Iunij smorghens, Anno 1584. Na de middagh ben ick wederomme gekomen om antwoort op den principalen brief te hebben, comende voor de Camer vanden Hooghen Raedt, vraeghde ick den Deurwaerder na den voornoemden Waghewijns, dewelcke my inde Camer dede comen, daer oock present was den voornoemden Geniets, welcke Geniets my de Copie met zijn originalen weder in mijnen handen ghegheven heeft, gaf my ter antwoort, dat mijn Heeren de selve ghelesen hadden, maer dat mijn Heeren daer toe niet ghecommitteert en waren, of haer lieden commissie sulcx niet en hielt te doen, volghende Coornherts begeerten, overmidts daer maer ettelijcke van mijn Heeren over gheweest zijn, want na der hant mijn Heer den President Wenschen, ende noch andere eerst inden Hooghen Raet ghekomen zijn: Ende oock mede om datter over gheweest zijn sommighe Heeren uyten Raet Provinciael, desghelijcx mede ettelijcke vande Staten ende ghedeputeerde vande Steden, ende dat Coornhert 'tselve moet versoecken aen zijn Excell. ende aen de Staten, die mijn Heeren van den Rade daer toe ghecommitteert hadden, sulcx zijn Excell. ende Staten ordonneren, hem dan daer na ghelieft te reguleren. I. Evertsz. ter Voort.
 60424	Ick ondergheschreven attestere ende verclare by desen ten versoecke van Dirck Volckertsz. Coornhert, dat ick t'synen versoecke den principalen Brief teghens dese Copie gecollationeert wesende ende daer mede accorderende, op gisteren als den vyfden Iuly 1584. ghepresenteert hebbe Iohan Wagewijns, Substituyt vanden Griffier vanden Hoogen Rade in Hollandt, omme den selven brief den voornoemden Rade te behandigen ende andtwoort daer op te hebben, welcken Waghewijns ten voorschreven daghe na den dryen uren na den middagh, voor de Camere ende int ingaen vanden voornoemden Rade sulcx van my verstaen hebbende, heeft den selven gerefuseert ende gheweygert van my te ontfanghen, segghende den voornoemden brief in voorleden daghen hem noch eens ghepresenteert geweest te zijn, dan daer mede niet te doen te willen hebben. Des t'oirconde mijne gewoonlijcke ende dagelijcksche Signatuyre Notariael hier onder ghestelt den vijfden Iulij, 1584. G.I. Rijswijck Notaris subsignavit.
-63594	D.V. Coornhert.
-63595	D.V. Coornhert.
-63596	D. V. Coornhert.
-63597	Saravia
-63598	Saravia.
-63599	Coornhert.
-63600	Saravia.
-63601	Coornhert.
-63602	Saravia.
-63603	Coornhert.
-63604	Saravia.
-63605	Coornhert.
-63606	Saravia.
-63607	Coornh.
-63608	Domine Saravia
+63577	D.V. Coornhert.
+63578	D.V. Coornhert.
+63579	D. V. Coornhert.
+63580	Saravia
+63581	Saravia.
+63582	Coornhert.
+63583	Saravia.
+63584	Coornhert.
+63585	Saravia.
+63586	Coornhert.
+63587	Saravia.
+63588	Coornhert.
+63589	Saravia.
+63590	Coornh.
+63591	Domine Saravia
+63592	Saravia.
+63593	Coornh.
+63594	Saravia.
+63595	Coornh.
+63596	Saravia
+63597	Saravia.
+63598	Coornhert.
+63599	Saravia.
+63600	Coornh.
+63601	Saravia.
+63602	Coornhert.
+63603	Saravia.
+63604	Coornhert.
+63605	Saravia.
+63606	Coornh.
+63607	Saravia.
+63608	Coornh.
 63609	Saravia.
 63610	Coornh.
 63611	Saravia.
-63612	Coornh.
-63613	Saravia
+63612	Saravia.
+63613	Coornhert.
 63614	Saravia.
 63615	Coornhert.
 63616	Saravia.
-63617	Coornh.
+63617	Coornhert.
 63618	Saravia.
-63619	Coornhert.
+63619	Coornh.
 63620	Saravia.
-63621	Coornhert.
+63621	Coornh.
 63622	Saravia.
 63623	Coornh.
 63624	Saravia.
@@ -734,30 +774,13 @@
 63626	Saravia.
 63627	Coornh.
 63628	Saravia.
-63629	Saravia.
+63629	Coornhert.
 63630	Coornhert.
-63631	Saravia.
-63632	Coornhert.
+63631	D. V. Coornhert.
+63632	Saravia.
 63633	Saravia.
-63634	Coornhert.
+63634	Saravia.
 63635	Saravia.
-63636	Coornh.
-63637	Saravia.
-63638	Coornh.
-63639	Saravia.
-63640	Coornh.
-63641	Saravia.
-63642	Coornh.
-63643	Saravia.
-63644	Coornh.
-63645	Saravia.
-63646	Coornhert.
-63647	Coornhert.
-63648	D. V. Coornhert.
-63649	Saravia.
-63650	Saravia.
-63651	Saravia.
-63652	Saravia.
-63653	Saravia.
-63654	Coornhert.
-63655	D.V. Coornhert.
+63636	Saravia.
+63637	Coornhert.
+63638	D.V. Coornhert.

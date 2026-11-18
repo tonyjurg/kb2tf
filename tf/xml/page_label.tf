@@ -1,13 +1,36 @@
 @node
 @name=Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583
-@version=0.1
-@writtenBy=kb2tf 0.2.0
+@version=0.2.0
+@author=D.V. Coornhert
+@title=Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583
+@converters=Tony Jurg
 @converter=kb2tf
 @converterVersion=0.2.0
+@converterSourceLocation=https://github.com/tonyjurg/kb2tf/tree/main/src/kb2tf
 @repository=https://github.com/tonyjurg/kb2tf
-@sourceFormat=TEI XML
+@dataSource=exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195 D.V. Coornhert, Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583. Jacob Aertsz. Colom, Amsterdam 1631 (uitgave)
+@dataSourceFormat=DBNL-TEI 1
+@dataSourceLocation=https://www.dbnl.org/tekst/coor001disp02_01/
+@dataSourceEncoding=Wijze van coderen: standaard
+@dataSourceLanguage=Nederlands
+@dataSourcePublicationDate=2013 dbnl
+@xmlDoctype=TEI.2 PUBLIC "-//DBNL//DTD TEI.2 XML//NL" "https://www.dbnl.org/xml/dtd/teixlite.dtd"
+@xmlPublicId=-//DBNL//DTD TEI.2 XML//NL
+@xmlSystemId=https://www.dbnl.org/xml/dtd/teixlite.dtd
+@sourceFormat=TEI.2 XML
 @sourceFile=coor001disp02_01.xml
-@description=label on the TEI page-break marker
+@xmlSourceDate=2013-06-17: colofon toegevoegd
+@xmlVersion=DBNL-TEI 1
+@xmlSourceIdentifier=coor001disp02_01
+@xmlSourceCopy=exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195
+@xmlEditionStatement=Dit bestand biedt, behoudens een aantal hierna te noemen ingrepen, een diplomatische weergave van Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583 van D.V. Coornhert in een uitgave uit 1631. De eerste druk dateert van 1617.
+@xmlEditorialNotes=Een deel van de tekst is moeilijk leesbaar. Dat is steeds aangegeven tussen vierkante haken. | Op folia cccclviiv en cccclviiv zijn koppen toegevoegd tussen vierkante haken. | fol. ccccxxixr: insgelilxc → insgelicx: ‘'tselve by my verdruckt, insgelicx mede der selver Delfsche Predicanten’. | fol. ccccxxixr: Dispntatien → Disputatien: ‘hoe dat ter Disputatien afscheyt uyten voorghemelder begonnen’. | fol. ccccxxxiiv: eude → ende: ‘dat ghy de sake wel grondigh wilt inzien, ende niet dan waerheydt voorstellen’. | fol. ccccxxxivr: creffen → treffen: ‘Ende en sullen gheene andere bewijsingen treffen of ghelden’. | fol. ccccxxxivr: Canontjcke → Canonijcke: ‘alleen die ghenomen sullen wesen uyt de Canonijcke Bybelsche Schriften’. | fol. ccccxxxivv: iu → in: ‘en Predicanten mijne partyen, soo zy selfs in Druck verclaren’. | fol. ccccxxxviir: hondt → houdt: ‘of ghy sulcx vanden herboren mensche houdt dan niet’. | fol. ccccxxxviiv: qnestionis → questionis: ‘sprekende de statu questionis, segghen wy’. | fol. ccccxxxviiir: luydeu → luyden: ‘uyt de voorgaende handelinghe u luyden verstant te wesen’. | fol. ccccxxxviiir: onderhonden → onderhouden: ‘de gheboden Gods niet volcomelijck en moghen onderhouden’. | fol. ccccxxxviiir: nL → uL: ‘waerachtigh te zijn, ende soude uL. toestaen sulckx te bewijsen’. | fol. ccccxxxviiiv: veestaen → verstaen: ‘waer tegen de Catechismus niet en leert, verstaen zijnde’. | fol. ccccxxxviiiv: eeninighe → eenighe: ‘connen doen, niet een, ofte twee, ofte eenighe stucken’. | fol. ccccxxxixr: ghedaeu → ghedaen: ‘Sal dat werck ghedaen worden ofte gheschieden, soo moetet’. | fol. ccccxxxixv: vernomeu → vernomen: ‘ghehoort, ende weynigh, ja niet altoos vernomen’. | fol. ccccxlr: ouderhout → onderhout: ‘Die mijn gheboden heeft ende die onderhout die is die my lief heeft’. | fol. ccccxlv: souoe → soude: ‘Men soude moeten bewijsen eenen herbooren mensche’. | fol. ccccxlir: tegeuwoordelijck → tegenwoordelijck: ‘Eersame Heeren Commissarisen hier tegenwoordelijck bewillight is’. | fol. ccccxlir: geesteljik → geestelijk: ‘onderwijst hem, ghy die geestelijk zijt, met den gheest’. | fol. ccccxliv: ean → can: ‘dat niemant de gheboden Gods volbrenghen of houden can’. | fol. ccccxli: voorgtnomen → voorgenomen: ‘Doch eer ick aen mijn voorgenomen bewijsinge comen’. | fol. ccccxliir: herteu → herten: ‘die God maer lief heeft met halver of ghedeelder herten’. | fol. ccccxliiv: Cod → God: ‘Die uyt God ghebooren is en sondight niet’. | fol. ccccxliiir: iu → in: ‘Ten sy dat u L. een questie in meer questien bedeelen wilt’. | fol. ccccxliiir: propoosttn → propoosten: ‘Iohannis seer wel dient tot bewijsinghe van mijne propoosten’. | fol. ccccxliiir: uiet → niet: ‘my dunckt dat u L. onse woorden niet wel en heeft verstaen’. | fol. ccccxliiir: volcomertlijck → volcomentlijck: ‘gheboden vander Liefde (daer af wy nu handelen) volcomentlijck mach volbrenghen’. | fol. ccccxliiir: Iouck → Ionck: ‘uytlegghende dat Ionck ofte oudt vande Kinderen Godts dese eyghenschap hebben moeten’. | fol. ccccxlivr: njet → niet: ‘dat wy niet machtigh en zijn het minste jota vande Wet’. | fol. ccccxlivv: Discipuleu → Discipulen: ‘als hy antwoort tot zijnen Discipulen, die hem vraeghden’. | fol. ccccxlivv: eude → ende: ‘Teghen de vromigheydt des gheloofs die in Iosua ende Helia bevonden is’. | fol. ccccxlivv: vau → van: ‘onse leere te vergelijckenen met de leere van Baals Papen’. | fol. ccccxlvr: eyn → zyn: ‘in desen leven alle onvolkomen ende met sonden bevleckt zyn’. | fol. ccccxlvr: Aerdeu → Aerden: ‘dat heeft hy ghedaen inden Hemel, inder Aerden, inder Zee’. | fol. ccccxlviir: vooorbeelt → voorbeelt: ‘Iongheren voor te stellen tot een voorbeelt des Christelijcken levens’. | fol. ccccxlviiv: volcomemelijck → volcomelijck: ‘niet voor een deel, of onvolcomelijck, maer gheheelijck ende volcomelijck’. | fol. ccccxlviiir: adghe → daghe: ‘bereyt sal vinden ten bestelden daghe aldaer inden Haghe te verschijnen’. | fol. cccclxr: Het onjuiste paginanummer ccccxlxr is verbeterd in cccclxr.
+@xmlEditorialNoteCount=40
+@editors=RK
+@institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
+@writtenBy=kb2tf 0.2.0 (Text-Fabric format)
+@dateWritten=2026-11-18T22:16:18Z
+@description=label from the current TEI pb marker, when present
 @valueType=str
 
 1	ccccxxviiiv
@@ -59692,76 +59715,76 @@
 59680	cccclxivv
 59681	cccclxivv
 59682	cccclxivv
-72271	ccccxxviiiv
-72272	ccccxxixr
-72273	ccccxxixv
-72274	ccccxxxr
-72275	ccccxxxv
-72276	ccccxxxir
-72277	ccccxxxiv
-72278	ccccxxxiir
-72279	ccccxxxiiv
-72280	ccccxxxiiir
-72281	ccccxxxiiiv
-72282	ccccxxxivr
-72283	ccccxxxivv
-72284	ccccxxxvr
-72285	ccccxxxvv
-72286	ccccxxxvir
-72287	ccccxxxviv
-72288	ccccxxxviir
-72289	ccccxxxviiv
-72290	ccccxxxviiir
-72291	ccccxxxviiiv
-72292	ccccxxxixr
-72293	ccccxxxixv
-72294	ccccxlr
-72295	ccccxlv
-72296	ccccxlir
-72297	ccccxliv
-72298	ccccxliir
-72299	ccccxliiv
-72300	ccccxliiir
-72301	ccccxliiiv
-72302	ccccxlivr
-72303	ccccxlivv
-72304	ccccxlvr
-72305	ccccxlvv
-72306	ccccxlvir
-72307	ccccxlviv
-72308	ccccxlviir
-72309	ccccxlviiv
-72310	ccccxlviiir
-72311	ccccxlviiiv
-72312	ccccxlixr
-72313	ccccxlixv
-72314	cccclr
-72315	cccclv
-72316	cccclir
-72317	ccccliv
-72318	ccccliir
-72319	ccccliiv
-72320	ccccliiir
-72321	ccccliiiv
-72322	cccclivr
-72323	cccclivv
-72324	cccclvr
-72325	cccclvv
-72326	cccclvir
-72327	cccclviv
-72328	cccclviir
-72329	cccclviiv
-72330	cccclviiir
-72331	cccclviiiv
-72332	cccclixr
-72333	cccclixv
-72334	cccclxr
-72335	cccclxv
-72336	cccclxir
-72337	cccclxiv
-72338	cccclxiir
-72339	cccclxiiv
-72340	cccclxiiir
-72341	cccclxiiiv
-72342	cccclxivr
-72343	cccclxivv
+72230	ccccxxviiiv
+72231	ccccxxixr
+72232	ccccxxixv
+72233	ccccxxxr
+72234	ccccxxxv
+72235	ccccxxxir
+72236	ccccxxxiv
+72237	ccccxxxiir
+72238	ccccxxxiiv
+72239	ccccxxxiiir
+72240	ccccxxxiiiv
+72241	ccccxxxivr
+72242	ccccxxxivv
+72243	ccccxxxvr
+72244	ccccxxxvv
+72245	ccccxxxvir
+72246	ccccxxxviv
+72247	ccccxxxviir
+72248	ccccxxxviiv
+72249	ccccxxxviiir
+72250	ccccxxxviiiv
+72251	ccccxxxixr
+72252	ccccxxxixv
+72253	ccccxlr
+72254	ccccxlv
+72255	ccccxlir
+72256	ccccxliv
+72257	ccccxliir
+72258	ccccxliiv
+72259	ccccxliiir
+72260	ccccxliiiv
+72261	ccccxlivr
+72262	ccccxlivv
+72263	ccccxlvr
+72264	ccccxlvv
+72265	ccccxlvir
+72266	ccccxlviv
+72267	ccccxlviir
+72268	ccccxlviiv
+72269	ccccxlviiir
+72270	ccccxlviiiv
+72271	ccccxlixr
+72272	ccccxlixv
+72273	cccclr
+72274	cccclv
+72275	cccclir
+72276	ccccliv
+72277	ccccliir
+72278	ccccliiv
+72279	ccccliiir
+72280	ccccliiiv
+72281	cccclivr
+72282	cccclivv
+72283	cccclvr
+72284	cccclvv
+72285	cccclvir
+72286	cccclviv
+72287	cccclviir
+72288	cccclviiv
+72289	cccclviiir
+72290	cccclviiiv
+72291	cccclixr
+72292	cccclixv
+72293	cccclxr
+72294	cccclxv
+72295	cccclxir
+72296	cccclxiv
+72297	cccclxiir
+72298	cccclxiiv
+72299	cccclxiiir
+72300	cccclxiiiv
+72301	cccclxivr
+72302	cccclxivv

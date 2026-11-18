@@ -5,18 +5,26 @@ has its own `.tf` file and a useful `@description`; `otype.tf`, `oslots.tf`, and
 node types, span membership, text formats, and section navigation. This standard Text-Fabric
 layout is also the interchange format used by Context-Fabric.
 
+Every generated `.tf` file repeats corpus provenance in its header: repository and converter
+identity/version, author and title, DBNL source URL and format, source filename, TEI identifier,
+edition statement, source-copy shelfmark, XML DTD identifiers, language and encoding notes,
+publication/revision dates, editorial responsibility, and the TEI correction notes. Each feature
+also has its own `@description` and `@valueType`. Values such as `xmlEditorialNotes` and
+`xmlEditionStatement` are copied from the supplied TEI header; they describe the transcription
+and its editorial interventions rather than annotations inferred by kb2tf.
+
 ## Core layers
 
 | Node or feature | Meaning |
 |---|---|
-| `word` | Token from a TEI body text stream. `text_stream` distinguishes running text, headings, notes, title text, and paratext; `running_text` marks the main prose stream. `text` preserves its source spelling; `norm` is currently identical. |
-| `document` | One TEI book, with title, author, edition, source identifiers, and editorial corrections when present. |
-| `tei_page` | Word span between TEI page-break markers; `tei_page_no` is sequential and `page_label` preserves the printed label. |
+| `word` | Token slot from any TEI body text stream. `text_stream` labels the stream; `running_text` is 1 for running prose and 0 otherwise. `text` preserves diplomatic spelling; `norm` currently matches it. |
+| `document` | Book-level node spanning all exported TEI body text slots, with available header metadata. |
+| `tei_page` | Contiguous slots grouped by the current TEI page label; this represents TEI pagination, not a scan-page node. |
 | TEI divisions | Structural spans derived from `div` elements; `tei_type` and `tei_n` preserve source attributes. |
-| `paragraph`, `heading` | TEI paragraph and heading spans. Heading wording is available in `heading_text`. |
-| `reference` | Inline, marginal, or footnote source citation and its available category/author/place/marker metadata. |
+| `paragraph`, `heading` | TEI `<p>` spans and `<head>` nodes. A heading is linked to its following paragraph; its wording is in `heading_text`. |
+| `reference` | Inline source citation nodes. Marginal and footnote citations are stored on nearby word slots with available category/author/place/marker metadata. |
 | `speaker` | Explicit speaker label recognized in TEI markup. |
-| `sentence`, `subsentence` | Sentence spans inferred from terminal punctuation and comma-delimited subsentences. |
+| `sentence`, `subsentence` | Running-text sentence spans inferred from terminal punctuation and comma-delimited subspans. |
 
 `logical_parent`, `syntactic_parent`, and `heading_target` preserve relations between structural,
 syntactic, and heading nodes. Tokens in headings, notes, title text, and paratext are word slots,
@@ -27,21 +35,25 @@ Citation metadata can also be anchored to a nearby running-text token.
 
 | Feature | Meaning |
 |---|---|
-| `text` | Diplomatic token from a TEI body stream, including running text and non-running streams. |
+| `text` | Diplomatic token spelling from any TEI body stream, including running text, headings, notes, title-block text, and paratext. |
 | `norm` | Current value is the same as `text`; no modernization is applied. |
-| `after` | Spacing used by Text-Fabric text rendering. |
-| `xml_word_id`, `word_no` | Stable source token id and sequential word-slot number across all body streams. |
+| `after` | One space after each slot for display, except after the final slot. |
+| `xml_word_id` | kb2tf-generated token ID (`w-` followed by its sequence number). |
+| `word_no` | One-based slot number across all TEI body streams. |
 | `pos` | Optional full TDN POS tag from the INT historical-Dutch model, preserved verbatim. |
 | `pos_type`, `pos_features` | Category and parenthesized feature bundle parsed from the full TDN tag; features may include tense, number, or position. |
 | `lemma` | Optional lemma from the INT historical-Dutch model. |
 | `resp` | GaLAHaD annotation source, such as a historical lexicon or model fallback. |
 | `punct_pos`, `punct_resp` | POS and source attribution for punctuation attached to the same word slot. |
 | `paragraph_id`, `logical_path`, `text_stream` | TEI context and source stream for the word. |
-| `speaker_name` | Speaker label applying to this token, when explicitly marked. |
-| `reference_*` | Citation metadata attached to inline or anchored notes. |
+| `speaker_name` | Speaker name recognized in emphasized TEI text. |
+| `reference_*` | Citation text and metadata attached to inline references or anchored notes; author and category values are inferred from citation wording. |
 
 POS, lemma, and source features are sparse and only written when a configured GaLAHaD runner
 returns annotations. The full TDN POS string retains the model's encoded morphological details;
 `pos_features` exposes that feature bundle without guessing additional values. The runner receives
 corrected diplomatic token forms and returns annotations matched by `xml:id`. See the repository
 README's GaLAHaD installation section for Python, model, Git LFS, and configuration requirements.
+
+Every generated feature and edge header has an `@description`. The exporter keeps these
+descriptions in sync with the actual feature values and node/edge behavior.

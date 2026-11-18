@@ -5,6 +5,7 @@
 @sectionFeatures=doc,pageno,lineno
 @sectionTypes=document,page,line
 @version=0.1
+@description=Text-Fabric text formats and section navigation
 @writtenBy=page2fabric 0.2.0
 @writtenBy=Text-Fabric
 @dateWritten=2026-11-16T22:02:32+00:00Z

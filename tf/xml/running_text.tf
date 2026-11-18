@@ -1,109 +1,132 @@
 @node
 @name=Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583
-@version=0.1
-@writtenBy=kb2tf 0.2.0
+@version=0.2.0
+@author=D.V. Coornhert
+@title=Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583
+@converters=Tony Jurg
 @converter=kb2tf
 @converterVersion=0.2.0
+@converterSourceLocation=https://github.com/tonyjurg/kb2tf/tree/main/src/kb2tf
 @repository=https://github.com/tonyjurg/kb2tf
-@sourceFormat=TEI XML
+@dataSource=exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195 D.V. Coornhert, Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583. Jacob Aertsz. Colom, Amsterdam 1631 (uitgave)
+@dataSourceFormat=DBNL-TEI 1
+@dataSourceLocation=https://www.dbnl.org/tekst/coor001disp02_01/
+@dataSourceEncoding=Wijze van coderen: standaard
+@dataSourceLanguage=Nederlands
+@dataSourcePublicationDate=2013 dbnl
+@xmlDoctype=TEI.2 PUBLIC "-//DBNL//DTD TEI.2 XML//NL" "https://www.dbnl.org/xml/dtd/teixlite.dtd"
+@xmlPublicId=-//DBNL//DTD TEI.2 XML//NL
+@xmlSystemId=https://www.dbnl.org/xml/dtd/teixlite.dtd
+@sourceFormat=TEI.2 XML
 @sourceFile=coor001disp02_01.xml
-@description=running_text
+@xmlSourceDate=2013-06-17: colofon toegevoegd
+@xmlVersion=DBNL-TEI 1
+@xmlSourceIdentifier=coor001disp02_01
+@xmlSourceCopy=exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195
+@xmlEditionStatement=Dit bestand biedt, behoudens een aantal hierna te noemen ingrepen, een diplomatische weergave van Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583 van D.V. Coornhert in een uitgave uit 1631. De eerste druk dateert van 1617.
+@xmlEditorialNotes=Een deel van de tekst is moeilijk leesbaar. Dat is steeds aangegeven tussen vierkante haken. | Op folia cccclviiv en cccclviiv zijn koppen toegevoegd tussen vierkante haken. | fol. ccccxxixr: insgelilxc → insgelicx: ‘'tselve by my verdruckt, insgelicx mede der selver Delfsche Predicanten’. | fol. ccccxxixr: Dispntatien → Disputatien: ‘hoe dat ter Disputatien afscheyt uyten voorghemelder begonnen’. | fol. ccccxxxiiv: eude → ende: ‘dat ghy de sake wel grondigh wilt inzien, ende niet dan waerheydt voorstellen’. | fol. ccccxxxivr: creffen → treffen: ‘Ende en sullen gheene andere bewijsingen treffen of ghelden’. | fol. ccccxxxivr: Canontjcke → Canonijcke: ‘alleen die ghenomen sullen wesen uyt de Canonijcke Bybelsche Schriften’. | fol. ccccxxxivv: iu → in: ‘en Predicanten mijne partyen, soo zy selfs in Druck verclaren’. | fol. ccccxxxviir: hondt → houdt: ‘of ghy sulcx vanden herboren mensche houdt dan niet’. | fol. ccccxxxviiv: qnestionis → questionis: ‘sprekende de statu questionis, segghen wy’. | fol. ccccxxxviiir: luydeu → luyden: ‘uyt de voorgaende handelinghe u luyden verstant te wesen’. | fol. ccccxxxviiir: onderhonden → onderhouden: ‘de gheboden Gods niet volcomelijck en moghen onderhouden’. | fol. ccccxxxviiir: nL → uL: ‘waerachtigh te zijn, ende soude uL. toestaen sulckx te bewijsen’. | fol. ccccxxxviiiv: veestaen → verstaen: ‘waer tegen de Catechismus niet en leert, verstaen zijnde’. | fol. ccccxxxviiiv: eeninighe → eenighe: ‘connen doen, niet een, ofte twee, ofte eenighe stucken’. | fol. ccccxxxixr: ghedaeu → ghedaen: ‘Sal dat werck ghedaen worden ofte gheschieden, soo moetet’. | fol. ccccxxxixv: vernomeu → vernomen: ‘ghehoort, ende weynigh, ja niet altoos vernomen’. | fol. ccccxlr: ouderhout → onderhout: ‘Die mijn gheboden heeft ende die onderhout die is die my lief heeft’. | fol. ccccxlv: souoe → soude: ‘Men soude moeten bewijsen eenen herbooren mensche’. | fol. ccccxlir: tegeuwoordelijck → tegenwoordelijck: ‘Eersame Heeren Commissarisen hier tegenwoordelijck bewillight is’. | fol. ccccxlir: geesteljik → geestelijk: ‘onderwijst hem, ghy die geestelijk zijt, met den gheest’. | fol. ccccxliv: ean → can: ‘dat niemant de gheboden Gods volbrenghen of houden can’. | fol. ccccxli: voorgtnomen → voorgenomen: ‘Doch eer ick aen mijn voorgenomen bewijsinge comen’. | fol. ccccxliir: herteu → herten: ‘die God maer lief heeft met halver of ghedeelder herten’. | fol. ccccxliiv: Cod → God: ‘Die uyt God ghebooren is en sondight niet’. | fol. ccccxliiir: iu → in: ‘Ten sy dat u L. een questie in meer questien bedeelen wilt’. | fol. ccccxliiir: propoosttn → propoosten: ‘Iohannis seer wel dient tot bewijsinghe van mijne propoosten’. | fol. ccccxliiir: uiet → niet: ‘my dunckt dat u L. onse woorden niet wel en heeft verstaen’. | fol. ccccxliiir: volcomertlijck → volcomentlijck: ‘gheboden vander Liefde (daer af wy nu handelen) volcomentlijck mach volbrenghen’. | fol. ccccxliiir: Iouck → Ionck: ‘uytlegghende dat Ionck ofte oudt vande Kinderen Godts dese eyghenschap hebben moeten’. | fol. ccccxlivr: njet → niet: ‘dat wy niet machtigh en zijn het minste jota vande Wet’. | fol. ccccxlivv: Discipuleu → Discipulen: ‘als hy antwoort tot zijnen Discipulen, die hem vraeghden’. | fol. ccccxlivv: eude → ende: ‘Teghen de vromigheydt des gheloofs die in Iosua ende Helia bevonden is’. | fol. ccccxlivv: vau → van: ‘onse leere te vergelijckenen met de leere van Baals Papen’. | fol. ccccxlvr: eyn → zyn: ‘in desen leven alle onvolkomen ende met sonden bevleckt zyn’. | fol. ccccxlvr: Aerdeu → Aerden: ‘dat heeft hy ghedaen inden Hemel, inder Aerden, inder Zee’. | fol. ccccxlviir: vooorbeelt → voorbeelt: ‘Iongheren voor te stellen tot een voorbeelt des Christelijcken levens’. | fol. ccccxlviiv: volcomemelijck → volcomelijck: ‘niet voor een deel, of onvolcomelijck, maer gheheelijck ende volcomelijck’. | fol. ccccxlviiir: adghe → daghe: ‘bereyt sal vinden ten bestelden daghe aldaer inden Haghe te verschijnen’. | fol. cccclxr: Het onjuiste paginanummer ccccxlxr is verbeterd in cccclxr.
+@xmlEditorialNoteCount=40
+@editors=RK
+@institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
+@writtenBy=kb2tf 0.2.0 (Text-Fabric format)
+@dateWritten=2026-11-18T22:16:18Z
+@description=1 if this token is in running text; otherwise 0
 @valueType=int
 
-1	1
-2	1
-3	1
-4	1
-5	1
-6	1
-7	1
-8	1
-9	1
-10	1
-11	1
-12	1
-13	1
-14	1
-15	1
-16	1
-17	1
-18	1
-19	1
-20	1
-21	1
-22	1
-23	1
-24	1
-25	1
-26	1
-27	1
-28	1
-29	1
-30	1
-31	1
-32	1
-33	1
-34	1
-35	1
-36	1
-37	1
-38	1
-39	1
-40	1
-41	1
-42	1
-43	1
-44	1
-45	1
-46	1
-47	1
-48	1
-49	1
-50	1
-51	1
-52	1
-53	1
-54	1
-55	1
-56	1
-57	1
-58	1
-59	1
-60	1
-61	1
-62	1
-63	1
-64	1
-65	1
-66	1
-67	1
-68	1
-69	1
-70	1
-71	1
-72	1
-73	1
-74	1
-75	1
-76	1
-77	1
-78	1
-79	1
-80	1
-81	1
-82	1
-83	1
-84	1
-85	1
-86	1
-87	1
-88	1
-89	1
-90	1
-91	1
-92	1
-93	1
-94	1
+1	0
+2	0
+3	0
+4	0
+5	0
+6	0
+7	0
+8	0
+9	0
+10	0
+11	0
+12	0
+13	0
+14	0
+15	0
+16	0
+17	0
+18	0
+19	0
+20	0
+21	0
+22	0
+23	0
+24	0
+25	0
+26	0
+27	0
+28	0
+29	0
+30	0
+31	0
+32	0
+33	0
+34	0
+35	0
+36	0
+37	0
+38	0
+39	0
+40	0
+41	0
+42	0
+43	0
+44	0
+45	0
+46	0
+47	0
+48	0
+49	0
+50	0
+51	0
+52	0
+53	0
+54	0
+55	0
+56	0
+57	0
+58	0
+59	0
+60	0
+61	0
+62	0
+63	0
+64	0
+65	0
+66	0
+67	0
+68	0
+69	0
+70	0
+71	0
+72	0
+73	0
+74	0
+75	0
+76	0
+77	0
+78	0
+79	0
+80	0
+81	0
+82	0
+83	0
+84	0
+85	0
+86	0
+87	0
+88	0
+89	0
+90	0
+91	0
+92	0
+93	0
+94	0
 95	0
 96	0
 97	0

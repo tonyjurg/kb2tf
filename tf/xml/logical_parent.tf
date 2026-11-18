@@ -1,13 +1,36 @@
 @edge
 @name=Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583
-@version=0.1
-@writtenBy=kb2tf 0.2.0
+@version=0.2.0
+@author=D.V. Coornhert
+@title=Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583
+@converters=Tony Jurg
 @converter=kb2tf
 @converterVersion=0.2.0
+@converterSourceLocation=https://github.com/tonyjurg/kb2tf/tree/main/src/kb2tf
 @repository=https://github.com/tonyjurg/kb2tf
-@sourceFormat=TEI XML
+@dataSource=exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195 D.V. Coornhert, Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583. Jacob Aertsz. Colom, Amsterdam 1631 (uitgave)
+@dataSourceFormat=DBNL-TEI 1
+@dataSourceLocation=https://www.dbnl.org/tekst/coor001disp02_01/
+@dataSourceEncoding=Wijze van coderen: standaard
+@dataSourceLanguage=Nederlands
+@dataSourcePublicationDate=2013 dbnl
+@xmlDoctype=TEI.2 PUBLIC "-//DBNL//DTD TEI.2 XML//NL" "https://www.dbnl.org/xml/dtd/teixlite.dtd"
+@xmlPublicId=-//DBNL//DTD TEI.2 XML//NL
+@xmlSystemId=https://www.dbnl.org/xml/dtd/teixlite.dtd
+@sourceFormat=TEI.2 XML
 @sourceFile=coor001disp02_01.xml
-@description=parent in the TEI logical hierarchy
+@xmlSourceDate=2013-06-17: colofon toegevoegd
+@xmlVersion=DBNL-TEI 1
+@xmlSourceIdentifier=coor001disp02_01
+@xmlSourceCopy=exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195
+@xmlEditionStatement=Dit bestand biedt, behoudens een aantal hierna te noemen ingrepen, een diplomatische weergave van Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583 van D.V. Coornhert in een uitgave uit 1631. De eerste druk dateert van 1617.
+@xmlEditorialNotes=Een deel van de tekst is moeilijk leesbaar. Dat is steeds aangegeven tussen vierkante haken. | Op folia cccclviiv en cccclviiv zijn koppen toegevoegd tussen vierkante haken. | fol. ccccxxixr: insgelilxc → insgelicx: ‘'tselve by my verdruckt, insgelicx mede der selver Delfsche Predicanten’. | fol. ccccxxixr: Dispntatien → Disputatien: ‘hoe dat ter Disputatien afscheyt uyten voorghemelder begonnen’. | fol. ccccxxxiiv: eude → ende: ‘dat ghy de sake wel grondigh wilt inzien, ende niet dan waerheydt voorstellen’. | fol. ccccxxxivr: creffen → treffen: ‘Ende en sullen gheene andere bewijsingen treffen of ghelden’. | fol. ccccxxxivr: Canontjcke → Canonijcke: ‘alleen die ghenomen sullen wesen uyt de Canonijcke Bybelsche Schriften’. | fol. ccccxxxivv: iu → in: ‘en Predicanten mijne partyen, soo zy selfs in Druck verclaren’. | fol. ccccxxxviir: hondt → houdt: ‘of ghy sulcx vanden herboren mensche houdt dan niet’. | fol. ccccxxxviiv: qnestionis → questionis: ‘sprekende de statu questionis, segghen wy’. | fol. ccccxxxviiir: luydeu → luyden: ‘uyt de voorgaende handelinghe u luyden verstant te wesen’. | fol. ccccxxxviiir: onderhonden → onderhouden: ‘de gheboden Gods niet volcomelijck en moghen onderhouden’. | fol. ccccxxxviiir: nL → uL: ‘waerachtigh te zijn, ende soude uL. toestaen sulckx te bewijsen’. | fol. ccccxxxviiiv: veestaen → verstaen: ‘waer tegen de Catechismus niet en leert, verstaen zijnde’. | fol. ccccxxxviiiv: eeninighe → eenighe: ‘connen doen, niet een, ofte twee, ofte eenighe stucken’. | fol. ccccxxxixr: ghedaeu → ghedaen: ‘Sal dat werck ghedaen worden ofte gheschieden, soo moetet’. | fol. ccccxxxixv: vernomeu → vernomen: ‘ghehoort, ende weynigh, ja niet altoos vernomen’. | fol. ccccxlr: ouderhout → onderhout: ‘Die mijn gheboden heeft ende die onderhout die is die my lief heeft’. | fol. ccccxlv: souoe → soude: ‘Men soude moeten bewijsen eenen herbooren mensche’. | fol. ccccxlir: tegeuwoordelijck → tegenwoordelijck: ‘Eersame Heeren Commissarisen hier tegenwoordelijck bewillight is’. | fol. ccccxlir: geesteljik → geestelijk: ‘onderwijst hem, ghy die geestelijk zijt, met den gheest’. | fol. ccccxliv: ean → can: ‘dat niemant de gheboden Gods volbrenghen of houden can’. | fol. ccccxli: voorgtnomen → voorgenomen: ‘Doch eer ick aen mijn voorgenomen bewijsinge comen’. | fol. ccccxliir: herteu → herten: ‘die God maer lief heeft met halver of ghedeelder herten’. | fol. ccccxliiv: Cod → God: ‘Die uyt God ghebooren is en sondight niet’. | fol. ccccxliiir: iu → in: ‘Ten sy dat u L. een questie in meer questien bedeelen wilt’. | fol. ccccxliiir: propoosttn → propoosten: ‘Iohannis seer wel dient tot bewijsinghe van mijne propoosten’. | fol. ccccxliiir: uiet → niet: ‘my dunckt dat u L. onse woorden niet wel en heeft verstaen’. | fol. ccccxliiir: volcomertlijck → volcomentlijck: ‘gheboden vander Liefde (daer af wy nu handelen) volcomentlijck mach volbrenghen’. | fol. ccccxliiir: Iouck → Ionck: ‘uytlegghende dat Ionck ofte oudt vande Kinderen Godts dese eyghenschap hebben moeten’. | fol. ccccxlivr: njet → niet: ‘dat wy niet machtigh en zijn het minste jota vande Wet’. | fol. ccccxlivv: Discipuleu → Discipulen: ‘als hy antwoort tot zijnen Discipulen, die hem vraeghden’. | fol. ccccxlivv: eude → ende: ‘Teghen de vromigheydt des gheloofs die in Iosua ende Helia bevonden is’. | fol. ccccxlivv: vau → van: ‘onse leere te vergelijckenen met de leere van Baals Papen’. | fol. ccccxlvr: eyn → zyn: ‘in desen leven alle onvolkomen ende met sonden bevleckt zyn’. | fol. ccccxlvr: Aerdeu → Aerden: ‘dat heeft hy ghedaen inden Hemel, inder Aerden, inder Zee’. | fol. ccccxlviir: vooorbeelt → voorbeelt: ‘Iongheren voor te stellen tot een voorbeelt des Christelijcken levens’. | fol. ccccxlviiv: volcomemelijck → volcomelijck: ‘niet voor een deel, of onvolcomelijck, maer gheheelijck ende volcomelijck’. | fol. ccccxlviiir: adghe → daghe: ‘bereyt sal vinden ten bestelden daghe aldaer inden Haghe te verschijnen’. | fol. cccclxr: Het onjuiste paginanummer ccccxlxr is verbeterd in cccclxr.
+@xmlEditorialNoteCount=40
+@editors=RK
+@institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
+@writtenBy=kb2tf 0.2.0 (Text-Fabric format)
+@dateWritten=2026-11-18T22:16:18Z
+@description=edge from a logical node to its parent logical node
 @valueType=int
 
 59766	59683
@@ -48,7 +71,7 @@
 59798	59685
 59799	59685
 59800	59685
-63594	59800
+63577	59800
 59717	59686
 59801	59686
 59718	59687
@@ -118,7 +141,7 @@
 59855	60403
 59856	60403
 59857	60403
-63595	59857
+63578	59857
 59858	60403
 59859	60403
 59860	60403
@@ -211,7 +234,7 @@
 59940	60407
 59941	60407
 59942	60407
-63596	59942
+63579	59942
 59729	59691
 59943	59691
 59944	59691
@@ -234,177 +257,177 @@
 59955	60409
 59956	60409
 59957	60409
-63597	59957
+63580	59957
 59958	60409
 59959	60409
 59960	60409
 59961	60409
 59962	60409
-63598	59962
+63581	59962
 59963	60409
 59964	60409
-63599	59964
+63582	59964
 59965	60409
 59966	60409
-63600	59966
+63583	59966
 59967	60409
 59968	60409
-63601	59968
+63584	59968
 59969	60409
 59970	60409
-63602	59970
+63585	59970
 59971	60409
 59972	60409
 60410	59693
 59734	60410
 59973	60410
-63603	59973
+63586	59973
 59974	60410
 59975	60410
-63604	59975
+63587	59975
 59976	60410
 59977	60410
-63605	59977
+63588	59977
 59978	60410
 59979	60410
-63606	59979
+63589	59979
 59980	60410
 59981	60410
-63607	59981
+63590	59981
 59982	60410
-63608	59982
+63591	59982
 59983	60410
-63609	59983
+63592	59983
 59984	60410
 59985	60410
-63610	59985
+63593	59985
 59986	60410
 59987	60410
-63611	59987
+63594	59987
 59988	60410
 59989	60410
-63612	59989
+63595	59989
 59990	60410
-63613	59990
+63596	59990
 59991	60410
 59735	59694
 59992	59694
-63614	59992
+63597	59992
 59993	59694
 59994	59694
-63615	59994
+63598	59994
 59995	59694
 59996	59694
-63616	59996
+63599	59996
 59997	59694
 59998	59694
-63617	59998
+63600	59998
 59999	59694
 60000	59694
-63618	60000
+63601	60000
 60001	59694
 60002	59694
-63619	60002
+63602	60002
 60003	59694
 60004	59694
-63620	60004
+63603	60004
 60005	59694
 60006	59694
-63621	60006
+63604	60006
 60007	59694
 60008	59694
 60411	59694
 59736	60411
 60009	60411
-63622	60009
+63605	60009
 60010	60411
 60011	60411
-63623	60011
+63606	60011
 60012	60411
 60013	60411
 60014	60411
-63624	60014
+63607	60014
 60015	60411
 60016	60411
-63625	60016
+63608	60016
 60017	60411
 60018	60411
 59737	59695
 60019	59695
-63626	60019
+63609	60019
 60020	59695
 60021	59695
-63627	60021
+63610	60021
 60022	59695
 60023	59695
 60024	59695
-63628	60024
+63611	60024
 60025	59695
 60378	60025
 60026	59695
 60412	59695
 59738	60412
 60027	60412
-63629	60027
+63612	60027
 60028	60412
 60029	60412
-63630	60029
+63613	60029
 60030	60412
 60031	60412
-63631	60031
+63614	60031
 60032	60412
 60033	60412
-63632	60033
+63615	60033
 60034	60412
 60035	60412
-63633	60035
+63616	60035
 60036	60412
 60037	60412
-63634	60037
+63617	60037
 60038	60412
 60039	60412
-63635	60039
+63618	60039
 60040	60412
 60041	60412
 59739	59696
 60042	59696
-63636	60042
+63619	60042
 60043	59696
 60044	59696
-63637	60044
+63620	60044
 60045	59696
 60046	59696
 60047	59696
 60048	59696
 60049	59696
-63638	60049
+63621	60049
 60050	59696
 60051	59696
 60052	59696
 60053	59696
 59740	59697
 60054	59697
-63639	60054
+63622	60054
 60055	59697
 60056	59697
 60057	59697
-63640	60057
+63623	60057
 60058	59697
 60059	59697
 60060	59697
 60061	59697
-63641	60061
+63624	60061
 60062	59697
 60063	59697
 60413	59697
 59741	60413
 60064	60413
-63642	60064
+63625	60064
 60065	60413
 60066	60413
 60067	60413
 60068	60413
-63643	60068
+63626	60068
 60069	60413
 60379	60069
 60070	60413
@@ -415,16 +438,16 @@
 59742	59698
 60075	59698
 60076	59698
-63644	60076
+63627	60076
 60077	59698
 60078	59698
-63645	60078
+63628	60078
 60079	59698
 60080	59698
 60414	59698
 59743	60414
 60081	60414
-63646	60081
+63629	60081
 60082	60414
 60380	60082
 60381	60082
@@ -442,7 +465,7 @@
 60094	60414
 59744	59699
 60095	59699
-63647	60095
+63630	60095
 60096	59699
 60097	59699
 60098	59699
@@ -473,7 +496,7 @@
 60120	59700
 60121	59700
 60122	59700
-63648	60122
+63631	60122
 60123	59700
 60124	59700
 60416	59700
@@ -504,7 +527,7 @@
 60144	60417
 59750	59703
 60145	59703
-63649	60145
+63632	60145
 60146	59703
 60147	59703
 60148	59703
@@ -554,13 +577,13 @@
 60418	59704
 59752	60418
 60191	60418
-63650	60191
+63633	60191
 60192	60418
 60193	60418
 60419	59704
 59753	60419
 60194	60419
-63651	60194
+63634	60194
 60195	60419
 60196	60419
 60197	60419
@@ -570,7 +593,7 @@
 60420	59704
 59754	60420
 60201	60420
-63652	60201
+63635	60201
 60202	60420
 60203	60420
 60204	60420
@@ -580,7 +603,7 @@
 60208	60420
 59755	59705
 60209	59705
-63653	60209
+63636	60209
 60210	59705
 60211	59705
 60212	59705
@@ -591,7 +614,7 @@
 59756	59706
 60217	59706
 60218	59706
-63654	60218
+63637	60218
 60219	59706
 60220	59706
 60421	59706
@@ -684,7 +707,7 @@
 60295	59710
 60296	59710
 60297	59710
-63655	60297
+63638	60297
 59764	59711
 60298	59711
 60299	59711

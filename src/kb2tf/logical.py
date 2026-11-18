@@ -149,7 +149,7 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
             current["text_stream"] = "note"
         elif current["in_head"]:
             current["text_stream"] = "heading"
-        elif tag == "cf":
+        elif tag == "cf" or current.get("text_stream") == "titleblock":
             current["text_stream"] = "titleblock"
         elif tag == "p" and current["in_body"]:
             current["text_stream"] = "running_text"

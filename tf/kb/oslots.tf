@@ -3,6 +3,7 @@
 @valueType=str
 @version=0.1
 @writtenBy=page2fabric 0.2.0
+@description=edge from each non-slot node to its covered word slots
 @writtenBy=Text-Fabric
 @dateWritten=2026-11-16T22:02:32+00:00Z
 

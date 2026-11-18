@@ -3,6 +3,7 @@
 @valueType=str
 @version=0.1
 @writtenBy=page2fabric 0.2.0
+@description=Text-Fabric node type assigned to each node
 @writtenBy=Text-Fabric
 @dateWritten=2026-11-16T22:02:30+00:00Z
 
