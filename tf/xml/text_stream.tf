@@ -29,7 +29,7 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T22:16:18Z
+@dateWritten=2026-11-18T22:46:39Z
 @description=TEI body stream label: running_text, heading, note, titleblock, or paratext
 @valueType=str
 
