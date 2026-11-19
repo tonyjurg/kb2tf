@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=1 if this token is in running text; otherwise 0
+@dateWritten=2026-11-19T00:11:31Z
+@description=integer flag: 1 for a token in a TEI running-text paragraph and 0 for other streams
 @valueType=int
 
 1	0

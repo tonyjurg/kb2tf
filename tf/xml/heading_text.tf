@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=full text of the TEI heading linked to its target paragraph
+@dateWritten=2026-11-19T00:11:31Z
+@description=complete heading wording stored on its heading node and linked to the paragraph it introduces
 @valueType=str
 
 59715	Aen den E. Hooghachtbaren, hooch-gheleerden ende Voorsienighen Heeren, mijn Heeren van den Hoogen Rade, midtsgaders sekere Gedeputeerden eenigher Steden in Hollandt, eertijdts by den Heeren Staten Ghecommitteerden ter Schickinghe vande aenghevanghen Disputatie inden Haghe.

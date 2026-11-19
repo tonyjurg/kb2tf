@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=identifier of the TEI paragraph containing this word slot
+@dateWritten=2026-11-19T00:11:31Z
+@description=converter identifier of the source TEI paragraph containing this token, when applicable
 @valueType=str
 
 1	paragraph-000001

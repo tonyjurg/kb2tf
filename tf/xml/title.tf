@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=main title from the TEI header
+@dateWritten=2026-11-19T00:11:31Z
+@description=main work title copied from the TEI title statement
 @valueType=str
 
 59713	Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583

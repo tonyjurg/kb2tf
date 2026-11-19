@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=TEI interp @value semantic identifier
+@dateWritten=2026-11-19T00:11:31Z
+@description=semantic identifier or value copied from TEI interp @value
 @valueType=str
 
 59767	coor001disp01

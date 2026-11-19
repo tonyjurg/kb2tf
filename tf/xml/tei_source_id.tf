@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=source identifier from the TEI header, or document ID if absent
+@dateWritten=2026-11-19T00:11:31Z
+@description=source-edition identifier from the TEI header; falls back to the document identifier
 @valueType=str
 
 59713	coor001disp02_01

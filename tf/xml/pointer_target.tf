@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=target URI or identifier from a TEI xptr @to attribute
+@dateWritten=2026-11-19T00:11:31Z
+@description=target identifier or URI copied from a TEI xptr @to attribute
 @valueType=str
 
 60518	coor001disp02ill0001.gif

@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=edition statement from the TEI header
+@dateWritten=2026-11-19T00:11:31Z
+@description=edition and transcription statement copied from the TEI header
 @valueType=str
 
 59713	Dit bestand biedt, behoudens een aantal hierna te noemen ingrepen, een diplomatische weergave van Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583 van D.V. Coornhert in een uitgave uit 1631. De eerste druk dateert van 1617.

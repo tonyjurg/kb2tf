@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=text of a logical TEI node; nested notes are excluded from paragraphs and divisions
+@dateWritten=2026-11-19T00:11:31Z
+@description=text covered by a logical TEI node; nested note text is omitted from paragraph and division text
 @valueType=str
 
 59683	DISPVTATIEOver den Catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-haghe in Hollandt, Anno 1583. Ter Ordonnantie vande Moghende H.H. Staten van Hollandt ende West-Vrieslant, ende zijn Princelijcke Excell. Wilhelmus van Nassouwen, in't bywesen ende bestieren van hare Gecommitteerde. Tusschen Dirck Volckaertsz. Coornhart: ende Saravia D. inde Theologie, gheassisteert met Arent Cornelisz. ende andere Predicanten. Exod. 14.4: Ende de HEERE tooch voor hen des daechs in een wolckcalomme, ende des nachts in een vierige calomme. T'AMSTERDAM, ByIacob Aertsz. Colom, Boeck-verkooper op't Water, in de Vyerighe Colom. 1631.

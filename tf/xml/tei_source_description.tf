@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=tei_source_description
+@dateWritten=2026-11-19T00:11:31Z
+@description=bibliographic description of the historical source edition transcribed by the TEI
 @valueType=str
 
 59713	exemplaar Universiteitsbibliotheek Amsterdam, signatuur: Cat. Ned. Lett. UBA 195 D.V. Coornhert, Disputatie over den catechismus van Heydelbergh, openbaerlijck voor den volcke gehouden op't Hof van 'sGraven-Haghe in Hollandt, anno 1583. Jacob Aertsz. Colom, Amsterdam 1631 (uitgave)

@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=citation content from a TEI margin note
+@dateWritten=2026-11-19T00:11:31Z
+@description=full citation text from a marginal TEI note, attached as a feature to its nearby word
 @valueType=str
 
 1332	De peccatorum meritis contra Pelagian. lib.2. cap.6.

@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=logical TEI node type
+@dateWritten=2026-11-19T00:11:31Z
+@description=semantic node type assigned from the TEI structure or annotation kind
 @valueType=str
 
 59683	chapter

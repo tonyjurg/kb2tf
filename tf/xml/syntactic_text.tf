@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=text of the inferred sentence or subsentence span
+@dateWritten=2026-11-19T00:11:31Z
+@description=token text covered by an inferred sentence or subsentence span
 @valueType=str
 
 61178	BOven yemanden anders, is mijnen E.

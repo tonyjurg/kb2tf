@@ -29,36 +29,36 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=type of each node in the Text-Fabric dataset
+@dateWritten=2026-11-19T00:11:31Z
+@description=Text-Fabric node-type assignment for word slots and higher-level document, structural, annotation, and syntactic nodes
 @valueType=str
 
 1-59682	word
-@chapter=TEI division classified as a chapter
+@chapter=TEI div span classified by its source @type as a chapter
 59683-59712	chapter
-@document=book-level node spanning all exported TEI body text slots
+@document=document-level node spanning all exported body tokens and carrying bibliographic provenance
 59713	document
-@figure=TEI figure span, including its encoded text such as a displayed quotation
+@figure=span of a TEI figure element, including any displayed quotation or explanatory text
 59714	figure
-@heading=TEI head element linked to a following paragraph
+@heading=TEI head element represented as a heading node and linked to the paragraph it introduces
 59715-59766	heading
-@interpretation=anchored TEI interp semantic classification
+@interpretation=anchored node for a TEI interp semantic classification and its source type/value
 59767-59792	interpretation
-@markup=TEI highlighted span preserving rendition and original attributes
+@markup=span of a TEI hi element, preserving its complete text, rendition, tag, and source attributes
 59793-60517	markup
-@media_pointer=TEI xptr node preserving a linked media target
+@media_pointer=anchored node for a TEI xptr element, retaining the source target identifier or URI
 60518	media_pointer
-@paragraph=TEI p element span in the body
+@paragraph=token span corresponding to a TEI p element in the body
 60519-61130	paragraph
-@reference=inline citation or reference span encoded in the TEI
+@reference=citation span represented by inline TEI markup; margin and footnote text is retained as anchored word features
 61131-61153	reference
-@section=TEI division classified as a section
+@section=TEI div span classified by its source @type as a section
 61154-61177	section
-@sentence=running-text sentence inferred from terminal punctuation
+@sentence=running-text span inferred from terminal punctuation within a TEI paragraph
 61178-64329	sentence
-@speaker=speaker name recognized in emphasized TEI text
+@speaker=emphasized name recognized as a speaker and represented by a span node
 64330-64391	speaker
-@subsentence=comma-delimited span inferred within a running-text sentence
+@subsentence=comma-delimited running-text span linked to its inferred parent sentence
 64392-72982	subsentence
-@tei_page=contiguous body-text slots grouped by their TEI page label
+@tei_page=token span grouped by a TEI pb milestone; labels come from XML and do not assert scan-page availability
 72983-73055	tei_page

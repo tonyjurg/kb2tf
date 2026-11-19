@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=citation content from a TEI footnote
+@dateWritten=2026-11-19T00:11:31Z
+@description=full citation text from a TEI footnote, attached as a feature to its nearby word
 @valueType=str
 
 56726	Psal.145.8, 118.1, 34.9. Isai.54.8.

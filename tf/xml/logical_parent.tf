@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=edge from a logical node to its parent logical node
+@dateWritten=2026-11-19T00:11:31Z
+@description=directed edge from a TEI-derived logical node to its immediate parent node
 @valueType=int
 
 60519	59683

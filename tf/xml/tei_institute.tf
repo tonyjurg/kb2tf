@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=tei_institute
+@dateWritten=2026-11-19T00:11:31Z
+@description=institution responsible for the digital-library edition, when identified by the source record
 @valueType=str
 
 59713	Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)

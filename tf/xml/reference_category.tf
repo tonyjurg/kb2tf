@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=rule-based category inferred from citation text: biblical, church_father, reformer_or_contemporary, other_source, or multiple
+@dateWritten=2026-11-19T00:11:31Z
+@description=rule-based citation class inferred from wording: biblical, church father, reformer or contemporary, other source, or multiple
 @valueType=str
 
 1332	church_father

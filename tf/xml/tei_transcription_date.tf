@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=tei_transcription_date
+@dateWritten=2026-11-19T00:11:31Z
+@description=publication or availability date recorded in the TEI publication statement
 @valueType=str
 
 59713	2013 dbnl

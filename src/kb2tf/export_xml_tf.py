@@ -13,87 +13,129 @@ from .pos import annotate_logical_data
 
 
 _DESCRIPTIONS = {
-    "doc": "document identifier supplied by the user or derived from the XML filename",
-    "title": "main title from the TEI header",
-    "author": "author from the TEI header",
-    "tei_edition": "edition statement from the TEI header",
-    "tei_source_id": "source identifier from the TEI header, or document ID if absent",
-    "tei_format": "format identifier from the TEI header, when present",
-    "editorial_corrections": "text of corr elements in the TEI header",
-    "editorial_correction_count": "count of corr elements in the TEI header",
-    "titleblock_text": "text of the TEI cf title-block element",
-    "xml_word_id": "kb2tf-generated token ID (w- followed by its sequence number)",
-    "word_no": "one-based word-slot index across all TEI body text streams",
-    "text": "diplomatic token text from any TEI body text stream",
-    "pos": "TDN part-of-speech tag assigned by the INT GaLAHaD historical Dutch model",
-    "pos_type": "TDN POS category parsed from the full GaLAHaD tag",
-    "pos_features": "parenthesized feature bundle retained from the detailed TDN POS tag",
-    "lemma": "historical Dutch lemma assigned by the INT GaLAHaD model",
-    "resp": "GaLAHaD source of the annotation, such as a lexicon or model",
-    "punct_pos": "GaLAHaD POS tag for trailing punctuation attached to this token",
-    "punct_resp": "GaLAHaD source for trailing punctuation attached to this token",
-    "after": "space appended after each token for display; empty after the last token",
-    "norm": "same as diplomatic token text; no spelling normalization is applied",
-    "text_stream": "TEI body stream label: running_text, heading, note, titleblock, or paratext",
-    "running_text": "1 if this token is in running text; otherwise 0",
-    "paragraph_id": "identifier of the TEI paragraph containing this word slot",
-    "logical_path": "slash-separated IDs of logical TEI ancestors containing this word slot",
-    "speaker_name": "speaker name recognized in emphasized TEI text",
-    "reference_id": "kb2tf-generated ID of the associated reference node",
-    "reference_text": "reference or citation wording associated with this word slot",
-    "reference_category": "rule-based category inferred from citation text: biblical, church_father, reformer_or_contemporary, other_source, or multiple",
-    "reference_author": "author name inferred from citation wording, when recognized",
-    "reference_place": "TEI note placement: inline, margin, or foot",
-    "reference_marker": "value of TEI note @n, when present",
-    "margin_reference_text": "citation content from a TEI margin note",
-    "foot_reference_text": "citation content from a TEI footnote",
-    "tei_page_no": "one-based index of the contiguous TEI page-label group",
-    "page_label": "label from the current TEI pb marker, when present",
-    "page_ed": "edition or milestone label from the current TEI pb marker",
-    "logical_id": "kb2tf-generated identifier of a logical TEI node",
-    "logical_type": "logical TEI node type",
-    "logical_text": "text of a logical TEI node; nested notes are excluded from paragraphs and divisions",
-    "tei_type": "value of div @type on a TEI division node",
-    "tei_n": "value of div @n on a TEI division node",
-    "tei_tag": "original TEI element name represented by this node",
-    "xml_id": "xml:id retained from the original TEI element, when present",
-    "tei_attributes": "all source attributes on the represented TEI element as key=value pairs",
-    "rend": "value of TEI @rend on the encoded element",
-    "heading_text": "full text of the TEI heading linked to its target paragraph",
-    "speaker_id": "identifier of the speaker node",
-    "speaker_name_node": "recognized speaker name stored on the speaker node",
-    "reference_category_node": "citation category stored on the reference node",
-    "reference_text_node": "full citation text stored on the reference node",
-    "reference_author_node": "citation author stored on the reference node",
-    "reference_place_node": "note placement stored on the reference node",
-    "syntactic_id": "kb2tf-generated ID for an inferred sentence or subsentence",
-    "syntactic_type": "sentence or comma-delimited subsentence",
-    "syntactic_no": "sequence number within the sentence or subsentence type",
-    "syntactic_text": "text of the inferred sentence or subsentence span",
-    "logical_paragraph": "ID of the TEI paragraph containing the syntactic span",
-    "pointer_target": "target URI or identifier from a TEI xptr @to attribute",
-    "interpretation_type": "TEI interp @type semantic category",
-    "interpretation_value": "TEI interp @value semantic identifier",
-    "anchor_token": "one-based token sequence used to anchor a text-free TEI annotation",
+    "doc": "stable document identifier passed to the converter or derived from the source filename",
+    "title": "main work title copied from the TEI title statement",
+    "author": "author name copied from the TEI bibliographic header",
+    "tei_edition": "edition and transcription statement copied from the TEI header",
+    "tei_source_id": "source-edition identifier from the TEI header; falls back to the document identifier",
+    "tei_format": "declared TEI source-format identifier, when supplied in the header",
+    "editorial_corrections": "editorial notes and corrections transcribed from TEI corr elements in the header",
+    "editorial_correction_count": "number of editorial correction notes recorded as TEI corr elements",
+    "titleblock_text": "text of the TEI cf title block, stored on the document node rather than as running-text words",
+    "xml_word_id": "converter-generated token identifier, using the source-order sequence with a w- prefix",
+    "word_no": "one-based position of this word slot in the complete exported token stream",
+    "text": "diplomatic token spelling transcribed from a TEI body text stream",
+    "pos": "part-of-speech tag assigned by the configured GaLAHaD historical-Dutch annotation model",
+    "pos_type": "coarse part-of-speech category parsed from the detailed GaLAHaD tag",
+    "pos_features": "morphosyntactic feature bundle parsed from the detailed GaLAHaD tag",
+    "lemma": "historical-Dutch lemma assigned by the configured GaLAHaD annotation model",
+    "resp": "annotation provenance reported by GaLAHaD, such as a lexicon or model identifier",
+    "punct_pos": "part-of-speech tag assigned to punctuation associated with this word",
+    "punct_resp": "GaLAHaD provenance for the punctuation annotation",
+    "after": "display separator following this token; normally a space and empty after the final slot",
+    "norm": "normalized-form token; currently identical to the diplomatic spelling unless normalization is added",
+    "text_stream": "kind of TEI body stream containing this token, such as prose, heading, note, title block, or paratext",
+    "running_text": "integer flag: 1 for a token in a TEI running-text paragraph and 0 for other streams",
+    "paragraph_id": "converter identifier of the source TEI paragraph containing this token, when applicable",
+    "logical_path": "ordered slash-separated converter IDs of the logical TEI ancestors containing this token",
+    "speaker_name": "recognized speaker name associated with emphasized speaker text",
+    "reference_id": "converter identifier of the inline or note reference associated with this word",
+    "reference_text": "citation wording associated with this word, including inline references or an anchored note",
+    "reference_category": "rule-based citation class inferred from wording: biblical, church father, reformer or contemporary, other source, or multiple",
+    "reference_author": "recognized source author inferred from citation wording; blank when not identified",
+    "reference_place": "source location of the citation annotation: inline text, margin, or footnote",
+    "reference_marker": "note marker copied from TEI note @n, when the source supplies one",
+    "margin_reference_text": "full citation text from a marginal TEI note, attached as a feature to its nearby word",
+    "foot_reference_text": "full citation text from a TEI footnote, attached as a feature to its nearby word",
+    "tei_page_no": "one-based sequence number of a contiguous group of tokens sharing a TEI page label",
+    "page_label": "folio or page label copied from the active TEI pb @n milestone",
+    "page_ed": "edition or page-labeling convention copied from TEI pb @ed on the page node",
+    "logical_id": "converter-generated identifier for a structural, reference, speaker, or markup node",
+    "logical_type": "semantic node type assigned from the TEI structure or annotation kind",
+    "logical_text": "text covered by a logical TEI node; nested note text is omitted from paragraph and division text",
+    "tei_type": "source TEI @type value, commonly used to distinguish kinds of division",
+    "tei_n": "source TEI @n value carrying a numbering or label attribute",
+    "tei_tag": "name of the source TEI element represented by this structural or annotation node",
+    "xml_id": "source xml:id value retained on a node when the TEI element supplies one",
+    "tei_attributes": "source TEI attributes preserved as space-separated name=value pairs",
+    "rend": "source TEI @rend value describing typographic or presentation treatment",
+    "heading_text": "complete heading wording stored on its heading node and linked to the paragraph it introduces",
+    "speaker_id": "converter identifier of a recognized speaker node",
+    "speaker_name_node": "recognized speaker name stored directly on a speaker node",
+    "reference_category_node": "rule-based citation category stored on a reference node",
+    "reference_text_node": "complete source citation wording stored on a reference node",
+    "reference_author_node": "recognized citation author stored on a reference node, when available",
+    "reference_place_node": "TEI placement of a reference node, such as inline, margin, or footnote",
+    "syntactic_id": "converter-generated identifier for an inferred sentence or comma-delimited subsentence",
+    "syntactic_type": "inferred syntactic span kind: sentence or comma-delimited subsentence",
+    "syntactic_no": "one-based sequence number among inferred spans of this syntactic type",
+    "syntactic_text": "token text covered by an inferred sentence or subsentence span",
+    "logical_paragraph": "converter identifier of the TEI paragraph containing this inferred syntactic span",
+    "pointer_target": "target identifier or URI copied from a TEI xptr @to attribute",
+    "interpretation_type": "semantic classification copied from TEI interp @type",
+    "interpretation_value": "semantic identifier or value copied from TEI interp @value",
+    "anchor_token": "one-based source token sequence used to locate a text-free TEI annotation in the word stream",
+    "date_written": "UTC timestamp when this Text-Fabric feature file was generated",
+    "tei_editorial_responsibility": "person or initials recorded in the TEI header as responsible for an editorial change",
+    "tei_source_copy": "holding institution and shelfmark of the source copy as recorded in the TEI bibliography",
+    "tei_source_description": "bibliographic description of the historical source edition transcribed by the TEI",
+    "xml_source_date": "dated revision-history entries copied from the TEI header",
+    "tei_doctype": "DOCTYPE declaration identifying the source TEI document type and DTD",
+    "tei_encoding_project": "encoding or transcription project notes copied from TEI encodingDesc/projectDesc",
+    "tei_institute": "institution responsible for the digital-library edition, when identified by the source record",
+    "tei_language": "language name declared in the TEI profile description",
+    "tei_public_id": "public identifier declared by the source XML DOCTYPE, when present",
+    "tei_system_id": "DTD location declared by the source XML DOCTYPE, when present",
+    "tei_transcription_date": "publication or availability date recorded in the TEI publication statement",
 }
 
 _NODE_DESCRIPTIONS = {
-    "word": "token slot from any TEI body text stream",
-    "document": "book-level node spanning all exported TEI body text slots",
-    "tei_page": "contiguous body-text slots grouped by their TEI page label",
-    "chapter": "TEI division classified as a chapter",
-    "section": "TEI division classified as a section",
-    "paragraph": "TEI p element span in the body",
-    "heading": "TEI head element linked to a following paragraph",
-    "reference": "inline citation or reference span encoded in the TEI",
-    "speaker": "speaker name recognized in emphasized TEI text",
-    "sentence": "running-text sentence inferred from terminal punctuation",
-    "subsentence": "comma-delimited span inferred within a running-text sentence",
-    "markup": "TEI highlighted span preserving rendition and original attributes",
-    "figure": "TEI figure span, including its encoded text such as a displayed quotation",
-    "media_pointer": "TEI xptr node preserving a linked media target",
-    "interpretation": "anchored TEI interp semantic classification",
+    "word": "one word token from a TEI body text stream; the slot preserves source order and diplomatic spelling",
+    "document": "document-level node spanning all exported body tokens and carrying bibliographic provenance",
+    "tei_page": "token span grouped by a TEI pb milestone; labels come from XML and do not assert scan-page availability",
+    "chapter": "TEI div span classified by its source @type as a chapter",
+    "section": "TEI div span classified by its source @type as a section",
+    "paragraph": "token span corresponding to a TEI p element in the body",
+    "heading": "TEI head element represented as a heading node and linked to the paragraph it introduces",
+    "reference": "citation span represented by inline TEI markup; margin and footnote text is retained as anchored word features",
+    "speaker": "emphasized name recognized as a speaker and represented by a span node",
+    "sentence": "running-text span inferred from terminal punctuation within a TEI paragraph",
+    "subsentence": "comma-delimited running-text span linked to its inferred parent sentence",
+    "markup": "span of a TEI hi element, preserving its complete text, rendition, tag, and source attributes",
+    "figure": "span of a TEI figure element, including any displayed quotation or explanatory text",
+    "media_pointer": "anchored node for a TEI xptr element, retaining the source target identifier or URI",
+    "interpretation": "anchored node for a TEI interp semantic classification and its source type/value",
 }
+
+
+_EDGE_DESCRIPTIONS = {
+    "logical_parent": "directed edge from a TEI-derived logical node to its immediate parent node",
+    "syntactic_parent": "directed edge from each comma-delimited subsentence node to its containing sentence node",
+    "heading_target": "directed edge from a heading node to the paragraph that heading introduces",
+    "logical_next": "directed edge from a logical node to its next sibling in source document order",
+    "annotation_anchor": "directed edge from a text-free interpretation or media-pointer node to its anchor word slot",
+}
+
+
+def _feature_description(name: str) -> str:
+    """Return a useful description even when future XML creates a new feature."""
+    if name in _DESCRIPTIONS:
+        return _DESCRIPTIONS[name]
+    if name.endswith("_node") and name.removesuffix("_node") in _DESCRIPTIONS:
+        return f"{_DESCRIPTIONS[name.removesuffix('_node')]} stored on the corresponding annotation node"
+    if name.startswith("tei_"):
+        return f"Value of the source TEI {name[4:].replace('_', ' ')} field or attribute retained by the converter"
+    if name.startswith("reference_"):
+        return f"Citation metadata: {name.removeprefix('reference_').replace('_', ' ')} associated with a TEI reference"
+    if name.startswith("syntactic_"):
+        return f"Inferred sentence or subsentence {name.removeprefix('syntactic_').replace('_', ' ')} annotation"
+    return f"{name.replace('_', ' ')} value extracted or derived from the source TEI"
+
+
+def _node_description(name: str) -> str:
+    if name in _NODE_DESCRIPTIONS:
+        return _NODE_DESCRIPTIONS[name]
+    return f"TEI-derived {name.replace('_', ' ')} node span, classified from source structure or attributes"
 
 
 def _flat(value) -> str:
@@ -455,19 +497,19 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
     out.mkdir(parents=True, exist_ok=True)
     dataset_name = _flat(metadata.get("title", doc_id)) or doc_id
     header = (f"@node\n{_common_metadata(dataset_name, metadata, source_file)}"
-              "@description=type of each node in the Text-Fabric dataset\n@valueType=str\n\n")
+              "@description=Text-Fabric node-type assignment for word slots and higher-level document, structural, annotation, and syntactic nodes\n@valueType=str\n\n")
     with (out / "otype.tf").open("w", encoding="utf-8", newline="\n") as stream:
         stream.write(header)
         stream.write(f"1-{slot_count}\tword\n")
         for node_type, entries in by_type.items():
             first, last = entries[0][0], entries[-1][0]
-            description = _NODE_DESCRIPTIONS.get(node_type, f"{node_type} node in the TEI-derived dataset")
+            description = _node_description(node_type)
             stream.write(f"@{node_type}={description}\n")
             stream.write(f"{first}-{last}\t{node_type}\n" if first != last else f"{first}\t{node_type}\n")
 
     with (out / "oslots.tf").open("w", encoding="utf-8", newline="\n") as stream:
         stream.write(f"@edge\n{_common_metadata(dataset_name, metadata, source_file)}"
-                     "@description=slot membership: word slots covered by each non-slot node\n@valueType=str\n\n")
+                     "@description=Text-Fabric oslots containment edges: each non-slot node points to the word slots in its span\n@valueType=str\n\n")
         records = sorted(((node_id, record) for entries in by_type.values()
                           for node_id, record in entries), key=lambda item: item[0])
         for node_id, record in records:
@@ -514,7 +556,7 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
 
     for feature, records in feature_records.items():
         _feature_file(out / f"{feature}.tf", "node", dataset_name, metadata, source_file,
-                      _DESCRIPTIONS.get(feature, feature),
+                      _feature_description(feature),
                       "int" if feature in int_features else "str", records)
 
     logical_edges, syntactic_edges, heading_edges = [], [], []
@@ -544,11 +586,11 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
             annotation_anchor_edges.append((node_ids[index], record["slots"][0]))
 
     for name, description, edges in (
-        ("logical_parent", "edge from a logical node to its parent logical node", logical_edges),
-        ("syntactic_parent", "edge from each subsentence to its sentence", syntactic_edges),
-        ("heading_target", "paragraph introduced by a TEI heading", heading_edges),
-        ("logical_next", "next logical sibling in TEI document order", logical_next_edges),
-        ("annotation_anchor", "text-free TEI interpretation or media pointer linked to its anchor word", annotation_anchor_edges),
+        ("logical_parent", _EDGE_DESCRIPTIONS["logical_parent"], logical_edges),
+        ("syntactic_parent", _EDGE_DESCRIPTIONS["syntactic_parent"], syntactic_edges),
+        ("heading_target", _EDGE_DESCRIPTIONS["heading_target"], heading_edges),
+        ("logical_next", _EDGE_DESCRIPTIONS["logical_next"], logical_next_edges),
+        ("annotation_anchor", _EDGE_DESCRIPTIONS["annotation_anchor"], annotation_anchor_edges),
     ):
         _feature_file(out / f"{name}.tf", "edge", dataset_name, metadata, source_file,
                       description, "int", edges)
@@ -556,7 +598,7 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
     section_types = "document,chapter,section"
     (out / "otext.tf").write_text(
         "@config\n@fmt:text-orig-full={text}{after}\n@fmt:text-norm-full={norm}{after}\n"
-        f"{_common_metadata(dataset_name, metadata, source_file)}@description=Text-Fabric text formats and section navigation\n"
+        f"{_common_metadata(dataset_name, metadata, source_file)}@description=Text display formats and section-navigation settings used by Text-Fabric to render and browse this corpus\n"
         f"@sectionFeatures=doc,logical_id\n"
         f"@sectionTypes={section_types}\n",
         encoding="utf-8", newline="\n")

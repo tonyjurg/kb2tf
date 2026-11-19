@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=value of div @type on a TEI division node
+@dateWritten=2026-11-19T00:11:31Z
+@description=source TEI @type value, commonly used to distinguish kinds of division
 @valueType=str
 
 59683	chapter

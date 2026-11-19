@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=date_written
+@dateWritten=2026-11-19T00:11:31Z
+@description=UTC timestamp when this Text-Fabric feature file was generated
 @valueType=str
 
-59713	2026-11-18T23:33:00Z
+59713	2026-11-19T00:11:31Z

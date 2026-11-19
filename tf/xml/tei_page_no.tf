@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=one-based index of the contiguous TEI page-label group
+@dateWritten=2026-11-19T00:11:31Z
+@description=one-based sequence number of a contiguous group of tokens sharing a TEI page label
 @valueType=int
 
 72983	1

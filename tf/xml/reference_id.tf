@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=kb2tf-generated ID of the associated reference node
+@dateWritten=2026-11-19T00:11:31Z
+@description=converter identifier of the inline or note reference associated with this word
 @valueType=str
 
 1332	reference-000001

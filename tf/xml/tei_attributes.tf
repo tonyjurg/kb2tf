@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=all source attributes on the represented TEI element as key=value pairs
+@dateWritten=2026-11-19T00:11:31Z
+@description=source TEI attributes preserved as space-separated name=value pairs
 @valueType=str
 
 59683	type=chapter

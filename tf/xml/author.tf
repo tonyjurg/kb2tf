@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=author from the TEI header
+@dateWritten=2026-11-19T00:11:31Z
+@description=author name copied from the TEI bibliographic header
 @valueType=str
 
 59713	D.V. Coornhert

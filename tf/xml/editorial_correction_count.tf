@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=count of corr elements in the TEI header
+@dateWritten=2026-11-19T00:11:31Z
+@description=number of editorial correction notes recorded as TEI corr elements
 @valueType=int
 
 59713	40

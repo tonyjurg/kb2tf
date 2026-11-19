@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=TEI body stream label: running_text, heading, note, titleblock, or paratext
+@dateWritten=2026-11-19T00:11:31Z
+@description=kind of TEI body stream containing this token, such as prose, heading, note, title block, or paratext
 @valueType=str
 
 1	titleblock

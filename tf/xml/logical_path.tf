@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=slash-separated IDs of logical TEI ancestors containing this word slot
+@dateWritten=2026-11-19T00:11:31Z
+@description=ordered slash-separated converter IDs of the logical TEI ancestors containing this token
 @valueType=str
 
 1	titleblock-000001/chapter-000001/paragraph-000001

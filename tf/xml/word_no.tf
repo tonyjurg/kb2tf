@@ -29,8 +29,8 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-18T23:33:00Z
-@description=one-based word-slot index across all TEI body text streams
+@dateWritten=2026-11-19T00:11:31Z
+@description=one-based position of this word slot in the complete exported token stream
 @valueType=int
 
 1	1
