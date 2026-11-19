@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <title>{{ page.title | default: site.title }} · kb2tf</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-title" href="{{ '/' | relative_url }}"><span class="site-mark">KB</span><span>kb2tf</span></a>
+        <div class="nav-links">
+          <a href="{{ '/guide/' | relative_url }}">Guide</a>
+          <a href="{{ '/api/' | relative_url }}">API</a>
+          <a href="{{ '/architecture/' | relative_url }}">Architecture</a>
+          <a href="{{ '/tf-model/' | relative_url }}">TF model</a>
+          <a href="{{ site.github_url }}">GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <span>kb2tf · XML-TEI to Text-Fabric</span>
+      <a class="project-credit" href="https://www.tj-engineering.nl" target="_blank" rel="noopener noreferrer">A TJ Engineering project</a>
+    </footer>
+  </body>
+</html>

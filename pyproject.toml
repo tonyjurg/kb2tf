@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 tf = ["text-fabric>=12"]
+docs = ["sphinx>=7"]
 
 [project.scripts]
 kb2tf = "kb2tf.cli:main"

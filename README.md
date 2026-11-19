@@ -1,5 +1,7 @@
 # kb2tf
 
+[Documentation site](https://tonyjurg.github.io/kb2tf/) · [API reference](https://tonyjurg.github.io/kb2tf/api/) · [GitHub repository](https://github.com/tonyjurg/kb2tf)
+
 The name combines **KB** for Koninklijke Bibliotheek, **2** for “to”, and **TF** for Text-Fabric:
 this package converts KB XML-TEI editions into Text-Fabric datasets.
 

@@ -1,0 +1,21 @@
+title: kb2tf
+description: Convert Dutch TEI editions into richly structured Text-Fabric datasets.
+lang: en
+url: https://tonyjurg.github.io
+baseurl: /kb2tf
+github_url: https://github.com/tonyjurg/kb2tf
+repository: tonyjurg/kb2tf
+
+markdown: kramdown
+permalink: pretty
+exclude:
+  - api-src
+  - Gemfile
+  - Gemfile.lock
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: default

@@ -1,3 +1,9 @@
+---
+title: GaLAHaD Docker guide
+description: Optional GaLAHaD setup for historical Dutch POS and lemma tagging.
+permalink: /galahad-docker/
+---
+
 # GaLAHaD Docker service
 
 This guide builds a local Docker image for the INT GaLAHaD historical Dutch tagger and runs its

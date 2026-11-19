@@ -1,3 +1,9 @@
+---
+title: Text-Fabric model
+description: Nodes, features, and relations written by the kb2tf TEI converter.
+permalink: /tf-model/
+---
+
 # Text-Fabric model
 
 The XML-TEI converter writes a word-slot corpus with a standoff annotation graph. Each feature
