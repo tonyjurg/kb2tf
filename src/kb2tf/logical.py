@@ -4,9 +4,9 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional
+from .xml_security import parse_xml_file
 
 TOKEN_RE = re.compile(r"[^\W_]+(?:['’][^\W_]+)*(?:[-‐‑‒–—⸗][^\W_]+)*(?:[.,;:!?])?", re.UNICODE)
 BIBLE_BOOK_RE = re.compile(
@@ -95,7 +95,11 @@ def _needs_boundary(left: str, right: str) -> bool:
 
 def build_logical_data(xml_path, doc_id: str = "document") -> dict:
     """Parse TEI into token-indexed logical and syntactic spans."""
-    root = ET.parse(xml_path).getroot()
+    return _build_logical_data(parse_xml_file(xml_path), xml_path, doc_id)
+
+
+def _build_logical_data(root, xml_path, doc_id: str = "document") -> dict:
+    """Build logical and syntactic data from an already parsed TEI root."""
     body = next((node for node in root.iter() if _tag(node) == "body"), root)
     tokens: List[dict] = []
     logical_nodes: List[dict] = []
@@ -341,6 +345,8 @@ def build_logical_data(xml_path, doc_id: str = "document") -> dict:
 
 def write_logical_data(xml_path, out_dir, doc_id: str = "document") -> dict:
     """Write separate logical, syntactic, and token artifacts without touching image work."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", doc_id):
+        raise ValueError("document id may contain only ASCII letters, digits, underscores, and hyphens")
     data = build_logical_data(xml_path, doc_id)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)

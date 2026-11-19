@@ -7,8 +7,8 @@ name = "kb2tf"
 version = "0.2.0"
 description = "Koninklijke Bibliotheek TEI XML to enriched Text-Fabric datasets for early modern Dutch"
 readme = "README.md"
-requires-python = ">=3.9"
-dependencies = []
+requires-python = ">=3.11"
+dependencies = ["defusedxml>=0.7.1"]
 
 [project.optional-dependencies]
 tf = ["text-fabric>=12"]

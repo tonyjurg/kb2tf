@@ -29,7 +29,7 @@
 @editors=RK
 @institute=Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)
 @writtenBy=kb2tf 0.2.0 (Text-Fabric format)
-@dateWritten=2026-11-19T00:11:31Z
+@dateWritten=2026-11-19T22:12:55Z
 @description=directed edge from each comma-delimited subsentence node to its containing sentence node
 @valueType=int
 

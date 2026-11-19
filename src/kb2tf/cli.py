@@ -14,7 +14,7 @@ def _safe_id(value):
 def cmd_structure_xml(args):
     from .logical import write_logical_data
 
-    doc = args.doc or _safe_id(Path(args.xml).stem)
+    doc = _safe_id(args.doc) if args.doc else _safe_id(Path(args.xml).stem)
     out = Path(args.out) if args.out else Path("work") / "logical" / doc
     stats = write_logical_data(args.xml, out, doc_id=doc)
     print(f"{stats['tokens']} TEI tokens ({stats['running_text_tokens']} running text), "
@@ -37,7 +37,7 @@ def cmd_export_xml_tf(args):
     if len({source.stem for source in sources}) != len(sources):
         raise ValueError("input XML files must have unique filename stems for batch export")
     for source in sources:
-        doc = args.doc or _safe_id(source.stem)
+        doc = _safe_id(args.doc) if args.doc else _safe_id(source.stem)
         out = root_out if len(sources) == 1 else root_out / doc
         stats = export_xml_tf(source, out, doc_id=doc, tagger_command=args.tagger_command,
                               tagger_cwd=args.tagger_cwd, tagger_url=args.tagger_url)

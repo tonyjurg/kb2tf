@@ -10,7 +10,7 @@ kb2tf converts a TEI XML transcription into a Text-Fabric dataset. The TEI suppl
 
 ## Install
 
-Use Python 3.9 or later. Install the converter and Text-Fabric reader support:
+Use Python 3.11 or later. Install the converter and Text-Fabric reader support:
 
 ```bash
 python -m venv .venv

@@ -10,6 +10,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from .xml_security import MAX_XML_BYTES, parse_xml_bytes, parse_xml_file
 
 _XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 _TEI_NS = "http://www.tei-c.org/ns/1.0"
@@ -61,17 +62,22 @@ def _run_tagger(command, cwd, sentences, url=None):
                 headers={"Content-Type": "application/tei+xml"}, method="POST")
             try:
                 with urllib.request.urlopen(request, timeout=1800) as response:
-                    annotated = ET.fromstring(response.read())
+                    response_data = response.read(MAX_XML_BYTES + 1)
+                annotated = parse_xml_bytes(response_data, "GaLAHaD service response")
             except (urllib.error.URLError, TimeoutError) as exc:
                 raise RuntimeError(f"GaLAHaD service request failed: {exc}") from exc
         else:
             argv = [part.replace("{input}", str(source)).replace("{output}", str(target)) for part in command]
-            result = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, check=False)
+            try:
+                result = subprocess.run(argv, cwd=cwd, capture_output=True, text=True,
+                                        check=False, timeout=1800)
+            except subprocess.TimeoutExpired as exc:
+                raise RuntimeError("historical Dutch tagger exceeded the 30-minute time limit") from exc
             if result.returncode:
                 raise RuntimeError(f"historical Dutch tagger failed ({result.returncode}): {result.stderr.strip()}")
             if not target.is_file():
                 raise RuntimeError("tagger command must write annotated TEI to its {output} path")
-            annotated = ET.parse(target).getroot()
+            annotated = parse_xml_file(target)
         values = {}
         seen_words = set()
         for node in annotated.iter():

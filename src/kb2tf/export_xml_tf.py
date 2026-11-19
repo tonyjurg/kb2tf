@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Sequence, Tuple
 
 from . import __version__
-from .logical import _tag, build_logical_data
+from .logical import _build_logical_data, _tag
 from .pos import annotate_logical_data
+from .xml_security import parse_xml_file
 
 
 _DESCRIPTIONS = {
@@ -241,7 +242,8 @@ def _header_features(root: ET.Element, doc_id: str, xml_path: Path, date_written
         value = _flat("".join(name.itertext()))
         if value and value not in editorial_responsibility:
             editorial_responsibility.append(value)
-    xml_head = xml_path.read_text(encoding="utf-8", errors="replace")[:4096]
+    with xml_path.open("rb") as source:
+        xml_head = source.read(4096).decode("utf-8-sig", errors="replace")
     doctype_match = re.search(r"<!DOCTYPE\s+([^>]+)>", xml_head, re.IGNORECASE)
     doctype = _flat(doctype_match.group(1)) if doctype_match else ""
     public_match = re.search(r'PUBLIC\s+[\"\']([^\"\']*)[\"\']\s+[\"\']([^\"\']*)[\"\']', doctype, re.IGNORECASE)
@@ -282,9 +284,9 @@ def export_xml_tf(xml_path, out_dir, doc_id: str = "", tagger_command=None, tagg
     xml_path, out = Path(xml_path), Path(out_dir)
     doc_id = doc_id or re.sub(r"[^A-Za-z0-9_-]+", "_", xml_path.stem).strip("_") or "document"
     source_file = xml_path.name
-    data = build_logical_data(xml_path, doc_id)
+    root = parse_xml_file(xml_path)
+    data = _build_logical_data(root, xml_path, doc_id)
     annotations = annotate_logical_data(data, tagger_command, tagger_cwd, tagger_url)
-    root = ET.parse(xml_path).getroot()
     tokens = data["tokens"]
     if not tokens:
         raise ValueError("TEI body contains no text tokens")
