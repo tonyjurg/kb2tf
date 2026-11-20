@@ -45,6 +45,20 @@ provenance, and a single feature or edge layer. `otype.tf`, `oslots.tf`, and `ot
 Text-Fabric graph structure and text navigation. Word slots preserve the source token spelling in
 `text`; `norm` is currently identical because the converter does not modernize historical spelling.
 
+### Text-Fabric Factory backend (experimental)
+
+The existing `export-xml-tf` command remains the direct-export implementation. An experimental,
+separate backend based on Text-Fabric Factory is available with the `tff` extra:
+
+```bash
+python -m pip install -e '.[tff]'
+kb2tf export-tei-tff path/to/book.xml --out tf/tff/book --app
+```
+
+This path uses TFF's TEI conversion and can generate a Text-Fabric browser app. Its TEI tokenization
+and structure may differ from the direct exporter. Optional parsing/enrichment is planned as a
+separate stage after the TFF conversion; the current GaLAHaD options apply only to `export-xml-tf`.
+
 To inspect the intermediate TEI token and structure data separately:
 
 ```bash
@@ -167,57 +181,9 @@ The upstream example and requirements can change; if installation fails, use its
 and model configuration as the source of truth. In particular, the model repository's LFS assets
 are large, and ByT5 lemmatization can make a full-book run take a while.
 
-### Docker service (recommended for querying)
+### Docker service
 
-Note: this is an option still under construction!
-
-Docker can build a local GaLAHaD image and expose a small TEI-over-HTTP service. The Docker build
-fetches the upstream runner and model repositories and their Git LFS assets; it does not copy
-those assets into this source repository. You need Docker Desktop (or Docker Engine with Compose),
-internet access during the first build, and enough disk space for Python/PyTorch dependencies and
-the model files. The image can be several gigabytes. The upstream runner is prerelease software;
-see its [license and terms](https://github.com/instituutnederlandsetaal/int-huggingface-tagger)
-before using it. This repository does not redistribute the upstream model or runner.
-
-From the repository root:
-
-```powershell
-docker compose -f docker/galahad/compose.yaml build
-docker compose -f docker/galahad/compose.yaml up -d
-Invoke-WebRequest http://localhost:8765/health
-```
-
-The service listens only on the local machine at port 8765. It accepts tokenized TEI at `POST
-/tag` with content type `application/tei+xml`, invokes GaLAHaD's TEI runner, and returns annotated
-TEI. The XML endpoint is intended for local use; it has no authentication. The converter uses the
-endpoint internally, so you normally do not need to construct a TEI request yourself. To use it,
-add this setting to `%USERPROFILE%\.kb2tf.json`:
-
-```json
-{
-  "historical_dutch_tagger_url": "http://localhost:8765"
-}
-```
-
-Then run the normal export command. Or pass `--tagger-url http://localhost:8765` explicitly:
-
-```powershell
-kb2tf export-xml-tf .\notebooks\coor001disp02_01.xml --doc coor001disp02_01 --tagger-url http://localhost:8765 --out .\tf\xml
-```
-
-The request/response can also be inspected directly with curl:
-
-```bash
-curl http://localhost:8765/tag -H 'Content-Type: application/tei+xml' --data-binary @input.tei.xml -o output.tagged.tei.xml
-```
-
-Use `docker compose -f docker/galahad/compose.yaml logs -f` to inspect startup and model errors;
-stop the service with `docker compose -f docker/galahad/compose.yaml down`. If upstream changes
-its model layout or requirements, update the image build and default configuration to match the
-upstream repositories.
-
-For complete step-by-step instructions for Docker Desktop on Windows and a NAS managed by
-Portainer, including the NAS image build and firewall setup, see [GaLAHaD Docker deployment](docs/galahad-docker.md).
+GaLAHaD can run as a separate HTTP service on Windows Docker Desktop or a Synology NAS. This lets kb2tf use the tagger over your local network without installing the model stack locally. See the [GaLAHaD Docker service repository](https://github.com/tonyjurg/GaLAHaD-docker) for setup, firewall, and client configuration instructions.
 
 ## Load the dataset
 

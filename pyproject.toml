@@ -12,6 +12,7 @@ dependencies = ["defusedxml>=0.7.1"]
 
 [project.optional-dependencies]
 tf = ["text-fabric>=12"]
+tff = ["text-fabric-factory @ git+https://github.com/annotation/text-fabric-factory.git"]
 docs = ["sphinx>=7"]
 
 [project.scripts]

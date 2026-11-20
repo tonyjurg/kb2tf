@@ -51,6 +51,30 @@ def cmd_export_xml_tf(args):
     return 0
 
 
+def cmd_export_tei_tff(args):
+    from .tff_backend import export_tei_tff
+
+    sources = []
+    for source in args.xml:
+        path = Path(source)
+        sources.extend(sorted(path.rglob("*.xml")) if path.is_dir() else [path])
+    if not sources:
+        raise ValueError("no XML files found")
+    if args.doc and len(sources) != 1:
+        raise ValueError("--doc can only be used when converting one XML file")
+    root_out = Path(args.out) if args.out else (Path("tf/tff") if len(sources) == 1 else Path("tf/tff-books"))
+    if len({source.stem for source in sources}) != len(sources):
+        raise ValueError("input XML files must have unique filename stems for batch export")
+    for source in sources:
+        doc = _safe_id(args.doc) if args.doc else _safe_id(source.stem)
+        out = root_out if len(sources) == 1 else root_out / doc
+        stats = export_tei_tff(source, out, doc_id=doc, make_app=args.app)
+        print(f"{source}: TFF created {stats['tf_files']} TF files -> {out}")
+        if stats.get("app_dir"):
+            print(f"  Text-Fabric app -> {stats['app_dir']}")
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="kb2tf", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -69,6 +93,13 @@ def build_parser():
     export.add_argument("--tagger-cwd", help="working directory for the tagger (optional; may be configured in ~/.kb2tf.json)")
     export.add_argument("--tagger-url", help="GaLAHaD HTTP service base URL, e.g. http://localhost:8765 (also configurable in ~/.kb2tf.json)")
     export.set_defaults(func=cmd_export_xml_tf)
+
+    tff_export = sub.add_parser("export-tei-tff", help="convert TEI to Text-Fabric with Text-Fabric Factory")
+    tff_export.add_argument("xml", nargs="+", help="TEI XML file(s) or folders containing TEI XML files")
+    tff_export.add_argument("--out", help="output folder (default: tf/tff; batch mode writes one dataset per book)")
+    tff_export.add_argument("--doc", help="document id (defaults to the XML filename stem)")
+    tff_export.add_argument("--app", action="store_true", help="also generate a Text-Fabric browser app and docs")
+    tff_export.set_defaults(func=cmd_export_tei_tff)
     return parser
 
 

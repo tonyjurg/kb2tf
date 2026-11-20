@@ -1,9 +1,0 @@
-services:
-  galahad:
-    image: kb2tf-galahad:local
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "127.0.0.1:8765:8765"
-    restart: unless-stopped

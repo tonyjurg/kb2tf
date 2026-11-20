@@ -52,4 +52,4 @@ words = F.otype.s("word")
 print(T.text(words[:10]))
 ```
 
-For the optional historical-Dutch tagger setup, see the [GaLAHaD guide]({{ '/galahad-docker/' | relative_url }}). For feature and node details, see the [Text-Fabric model]({{ '/tf-model/' | relative_url }}).
+For the optional historical-Dutch tagger setup, see the [GaLAHaD Docker service repository](https://github.com/tonyjurg/GaLAHaD-docker). For feature and node details, see the [Text-Fabric model]({{ '/tf-model/' | relative_url }}).
