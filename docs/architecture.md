@@ -17,7 +17,7 @@ kb2tf is a local Python converter. Its main input is a DBNL/KB TEI XML edition; 
 
 ## Independent views
 
-The converter keeps three kinds of organization distinguishable:
+The converter is intended to keeps three kinds of organization distinguishable:
 
 - **Physical/edition layout:** TEI page milestones (`pb`) and their labels. They describe the TEI edition and do not imply that a scan is available.
 - **Logical layout:** divisions, paragraphs, headings, figures, citations, speakers, rendition spans, and semantic `interp` annotations.
