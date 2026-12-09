@@ -64,7 +64,7 @@ Citation metadata can also be anchored to a nearby running-text token.
 | `speaker_name` | Speaker name recognized in emphasized TEI text. |
 | `reference_*` | Citation text and metadata attached to inline references or anchored notes; author and category values are inferred from citation wording. |
 
-POS, lemma, and source features are sparse and only written when a configured GaLAHaD runner
+POS, lemma, and source features are not yet stored and will only be written when a configured GaLAHaD runner
 returns annotations. The full TDN POS string retains the model's encoded morphological details;
 `pos_features` exposes that feature bundle without guessing additional values. The runner receives
 corrected diplomatic token forms and returns annotations matched by `xml:id`. See the repository
