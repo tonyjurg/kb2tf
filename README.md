@@ -1,11 +1,12 @@
 # kb2tf
 [![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
 
+Note: this is an experimental project (work in progress, so details may change any moment!).
 
 [Documentation site](https://tonyjurg.github.io/kb2tf/) · [API reference](https://tonyjurg.github.io/kb2tf/api/) · [GitHub repository](https://github.com/tonyjurg/kb2tf)
 
 The name combines **KB** for Koninklijke Bibliotheek, **2** for “to”, and **TF** for Text-Fabric:
-this package converts KB XML-TEI editions into Text-Fabric datasets.
+this package converts KB XML-TEI editions into Text-Fabric datasets. The longer term idea is that it can be integrated in a larger pipe line to batch process larger amounts of documents that are digitized by the Koninklijke Bibliotheek. How this should be turned into a Text-Fabric dataset is not yet clear; this can either be one dataset per book or a dataset containing a larger set of books that are related and could be regarde a kind of logical library.
 
 The code can convert XML-TEI editions of Koninklijke Bibliotheek books in Dutch (1500–1700) into richly
 annotated [Text-Fabric](https://annotation.github.io/text-fabric/) datasets for corpus research
@@ -15,9 +16,11 @@ The TEI edition is the source of truth. The converter preserves diplomatic token
 text and other TEI body streams and adds document metadata, page spans, divisions, paragraphs,
 headings, references, speakers, sentences, and subsentences as linked Text-Fabric nodes.
 
-A still under development option is to  historical Dutch part-of-speech tags and lemmas to the same word slots.
+A still under development option is to  historical Dutch part-of-speech tags and lemmas to the same word slots. Some residu data of an earlier attemt to process already OCR-ed data is still in the repository. The long term idea is to cut out fragments of the manuscript to allow for verification the OCR results based upon an image of the source manuscript.
 
 ## Install
+
+Once the module is mature, I might add it to Pypi, but for now, it should be installed like:
 
 ```bash
 python -m venv .venv
@@ -26,8 +29,7 @@ python -m pip install -e '.[tf]'
 
 This installs the `kb2tf` Python package and the `kb2tf` command-line tool. 
 
-The converter itself uses Python's standard library. The `tf` extra installs Text-Fabric for loading
-and validating a dataset; the generated `.tf` files can also be read by Context-Fabric.
+The converter itself uses Python's standard library. The `tf` extra installs Text-Fabric for loading and validating a dataset; the generated `.tf` files can also be read by Context-Fabric.
 
 ## Convert one TEI edition
 
@@ -35,8 +37,7 @@ and validating a dataset; the generated `.tf` files can also be read by Context-
 kb2tf export-xml-tf path/to/book.xml --doc ned-kbn-all-00014312-001 --out tf/ned-kbn-all-00014312-001
 ```
 
-Pass multiple files or a folder to batch-convert a KB collection. A separate Text-Fabric corpus is
-written for each book, named from the XML filename:
+Pass multiple files or a folder to batch-convert a KB collection. A separate Text-Fabric corpus is written for each book, named from the XML filename:
 
 ```bash
 kb2tf export-xml-tf path/to/tei-books/ --out tf/books
@@ -49,8 +50,7 @@ Text-Fabric graph structure and text navigation. Word slots preserve the source 
 
 ### Text-Fabric Factory backend (experimental)
 
-The existing `export-xml-tf` command remains the direct-export implementation. An experimental,
-separate backend based on Text-Fabric Factory is available with the `tff` extra:
+The existing `export-xml-tf` command remains the direct-export implementation. An experimental, separate backend based on *Text-Fabric Factory* is available with the `tff` extra:
 
 ```bash
 python -m pip install -e '.[tff]'
@@ -69,9 +69,9 @@ kb2tf structure-xml path/to/book.xml --doc ned-kbn-all-00014312-001 --out work/l
 
 ## Historical Dutch POS and lemmas
 
-The exporter can call the INT GaLAHaD historical-Dutch tagger directly. It creates tokenized TEI
-from the corrected diplomatic tokens, retaining their sentence context, then passes the temporary
+The exporter is prepared to call the INT GaLAHaD historical-Dutch tagger directly. It creates tokenized TEI from the corrected diplomatic tokens, retaining their sentence context, then passes the temporary
 TEI to GaLAHaD. The returned `pos`, `lemma`, and `resp` attributes become sparse word features.
+
 The full `pos` string is preserved, with its category and parenthesized TDN feature bundle also
 available as `pos_type` and `pos_features`. Punctuation POS/source tags are stored as
 `punct_pos`/`punct_resp` on the associated word slot. Empty model annotations remain missing values.
@@ -95,10 +95,8 @@ kb2tf export-xml-tf book.xml --tagger-command 'python /path/to/int-huggingface-t
 
 ### Requirements and installation
 
-GaLAHaD is a separate upstream project; it is not installed by `pip install kb2tf` and is
-not bundled in this repository. Its runner is prerelease software. The upstream instructions
-specify Python 3.10 or later, Git, Git LFS, and a separate virtual environment. Follow the
-[INT tagger README](https://github.com/instituutnederlandsetaal/int-huggingface-tagger) for the
+GaLAHaD is a separate upstream project; it is not installed by `pip install kb2tf` and is not bundled in this repository. Its runner is prerelease software. The upstream instructions
+specify Python 3.10 or later, Git, Git LFS, and a separate virtual environment. Follow the [INT tagger README](https://github.com/instituutnederlandsetaal/int-huggingface-tagger) for the
 current supported platform and dependencies. The example below uses PowerShell on Windows; on
 Linux/macOS, use the activation and clone syntax in the upstream instructions.
 
@@ -146,6 +144,8 @@ python .\example-usage-TEI.py .\config\galahad\tagger-lemmatizer\ALL.tdn.config 
 The tagged output should contain `pos`, `lemma`, and usually `resp` attributes on `<w>` elements.
 This validates the runner and model paths independently from the converter.
 
+Planned: idealy I would like to have the parser running on a different machine (Synology NAS) using a docker container. Once this is operational and functional, it may be described in its own repository.
+
 ### Configure and run the converter
 
 The converter invokes the tokenized-TEI runner as a subprocess. It needs the tagger virtual
@@ -170,7 +170,6 @@ annotations to corrected diplomatic tokens by these IDs. POS and lemma are then 
 kb2tf export-xml-tf .\notebooks\coor001disp02_01.xml --doc coor001disp02_01 --out .\tf\xml
 Get-ChildItem .\tf\xml\pos.tf, .\tf\xml\lemma.tf
 ```
-
 The tagger uses the corrected diplomatic spelling as input; it does not modernize the source text.
 GaLAHaD may return no lemma for some tokens. Its `resp` attribute identifies whether an annotation
 came from a historical lexicon or a model fallback. The full TDN tag can encode grammatical
@@ -179,15 +178,16 @@ gender feature for every token. No Latin/Dutch language label or gender value is
 inferred by this converter. Automatic annotations should be reviewed, especially for ambiguous
 forms and Latin passages.
 
-The upstream example and requirements can change; if installation fails, use its current README
-and model configuration as the source of truth. In particular, the model repository's LFS assets
-are large, and ByT5 lemmatization can make a full-book run take a while.
-
 ### Docker service
 
-GaLAHaD can run as a separate HTTP service on Windows Docker Desktop or a Synology NAS. This lets kb2tf use the tagger over your local network without installing the model stack locally. See the [GaLAHaD Docker service repository](https://github.com/tonyjurg/GaLAHaD-docker) for setup, firewall, and client configuration instructions.
+GaLAHaD can run as a separate HTTP service on Windows Docker Desktop or a Synology NAS. 
+This lets kb2tf use the tagger over your local network without installing the model stack locally. See the [GaLAHaD Docker service repository](https://github.com/tonyjurg/GaLAHaD-docker) (under development, not public yet) for setup, firewall, and client configuration instructions.
 
 ## Load the dataset
+
+The dataset cab be loaded in text-fabric or contex-fabric.
+
+This is for text-fabric:
 
 ```python
 from tf.fabric import Fabric
@@ -200,12 +200,12 @@ if hasattr(F, "pos") and hasattr(F, "lemma"):
     print(F.pos.v(words[0]), F.lemma.v(words[0]))
 ```
 
-The generated TF directory is also the interchange format for Context-Fabric, which uses the
+The generated TF directory is also the interchange format for Context-Fabric, which uses the 
 Text-Fabric graph model and requires the standard `otype`, `oslots`, and `otext` features.
 
-## Scope
+## Scope warning
 
-This package focuses on KB XML-TEI editions. It does not download books, perform OCR, or process
-page images. TEI structures that are not recognized as named node types are preserved as features attached to word nodes  possible; book-specific TEI variants may need additional mappings or even changes in the code.
+This package focuses on KB XML-TEI editions. It does not download books, perform OCR, or process page images. 
+TEI structures that are not recognized as named node types are preserved as features attached to word nodes  possible; book-specific TEI variants may need additional mappings or even changes in the code.
 
 Licence: MIT.
